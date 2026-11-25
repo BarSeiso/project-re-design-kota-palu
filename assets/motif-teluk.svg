@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="660" height="148" viewBox="0 0 660 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Motif teluk, lembah dan pegunungan" clip-path="url(#clip0_0_88)">
+<path id="Vector" d="M644 0H16C7.16344 0 0 7.16344 0 16V132C0 140.837 7.16344 148 16 148H644C652.837 148 660 140.837 660 132V16C660 7.16344 652.837 0 644 0Z" fill="#F1F7F5"/>
+<path id="Vector_2" d="M0 109L91 58L155 34L224 68L275 78L321 107L353 112L382 97L449 53L503 25L565 58L660 88V148H0V109Z" fill="#E2EFE8"/>
+<path id="Vector_3" d="M2 110L89 63L153 39L220 73L274 83L321 108C343 120 363.667 117.333 383 100L449 57L503 29L563 62L658 89" stroke-width="2" stroke="#176B4D"/>
+<path id="Vector_4" d="M12 127C121 114 204 117 286 129C368 141 425 137 496 121C567 105 604 107 648 112M61 140C160 131 220 136 294 141C368 146 421 145 484 134C547 123 574 124 621 125" stroke="#176B4D" stroke-opacity="0.28"/>
+<path id="Vector_5" d="M286 113C322 123.667 357.333 124.667 392 116" stroke-width="3" stroke-linecap="round" stroke="#D6A62B"/>
+</g>
+<defs>
+<clipPath id="clip0_0_88">
+<rect width="660" height="148" fill="white"/>
+</clipPath>
+</defs>
+</svg>

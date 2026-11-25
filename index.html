@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beranda | Pemerintah Kota Palu</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="data-pencarian.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body data-root="." data-menu="beranda">
+    <a class="lompat" href="#utama">Lewati ke konten utama</a>
+    <header class="kepala" id="kepala"></header>
+    <main class="beranda" id="utama">
+      <div class="hero-foto" aria-hidden="true">
+        <img
+          class="aktif"
+          src="assets/hero-teluk-palu.jpg"
+          alt=""
+          fetchpriority="high"
+        />
+        <img src="assets/hero-panorama-palu.jpg" alt="" fetchpriority="low" />
+        <img src="assets/hero-sou-raja.jpg" alt="" fetchpriority="low" />
+      </div>
+      <section class="hero wadah" aria-label="Selamat datang">
+        <span class="slogan kaca"
+          >Palu Mantap Bergerak • Pelayanan untuk warga</span
+        >
+        <h1>Selamat Datang di<br />Pemerintah Kota Palu</h1>
+        <p>Urus dokumen, cek pengumuman, dan akses layanan resmi Kota Palu.</p>
+        <div class="hero-aksi">
+          <a class="tautan-tombol utama" href="#layanan-utama"
+            >Lihat layanan publik ↓</a
+          ><button type="button" class="tombol kaca" data-dialog="darurat">
+            Info Darurat
+          </button>
+        </div>
+        <div class="slider kaca" aria-label="Pilihan foto Palu">
+          <span class="slider-nama"
+            ><img src="assets/pin-lokasi.svg" alt="" /><span data-nama-foto>Teluk Palu</span></span
+          >
+          <div class="slider-titik">
+            <button
+              type="button"
+              data-foto="0"
+              aria-label="Tampilkan Teluk Palu"
+              aria-current="true"
+            >
+              <span></span></button
+            ><button
+              type="button"
+              data-foto="1"
+              aria-label="Tampilkan Panorama Kota Palu"
+              aria-current="false"
+            >
+              <span></span></button
+            ><button
+              type="button"
+              data-foto="2"
+              aria-label="Tampilkan Sou Raja"
+              aria-current="false"
+            >
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="wadah">
+        <div class="ringkasan" id="layanan-utama">
+          <section class="kartu-kaca">
+            <div class="judul-ikon">
+              <span class="ikon"
+                ><img src="assets/layanan-publik.svg" alt="" /></span>
+              <h2>Layanan Publik</h2>
+            </div>
+            <p>Pilih layanan yang Anda butuhkan.</p>
+            <div class="dua ubin">
+              <a class="tautan-tombol" href="halaman/kependudukan.html"
+                ><img src="assets/kependudukan.svg" alt="" /><span>KTP, KK &amp; Akta</span></a
+              ><a class="tautan-tombol" href="halaman/layanan-perizinan.html"
+                ><img src="assets/perizinan.svg" alt="" /><span>Perizinan usaha</span></a
+              ><a
+                class="tautan-tombol"
+                href="https://palukota.go.id/pemkot-palu-serahkan-sppt-pbb-p2-2026-dorong-kepatuhan-pajak-untuk-pembangunan-kota/"
+                ><img src="assets/pajak.svg" alt="" /><span>Info SPPT PBB-P2 ↗</span></a
+              ><a class="tautan-tombol" href="halaman/pengaduan.html"
+                ><img src="assets/pengaduan.svg" alt="" /><span>Lapor masalah</span></a
+              >
+            </div>
+            <a class="baca" href="halaman/layanan.html"
+              >Lihat semua layanan →</a
+            >
+          </section>
+          <section class="kartu-kaca">
+            <div class="judul-ikon">
+              <span class="ikon"
+                ><img src="assets/pengumuman.svg" alt="" /></span>
+              <h2>Pengumuman &amp; Edaran</h2>
+            </div>
+            <p>Pengumuman dan edaran dalam arsip.</p>
+            <a class="baris-ringkas" href="halaman/pengumuman-udara.html"
+              ><span class="tanggal">16 OKT ’26</span>Imbauan kualitas udara
+              Palu</a
+            ><a class="baris-ringkas" href="halaman/pengumuman-pppk.html"
+              ><span class="tanggal">03 JUL ’25</span>Hasil seleksi PPPK Tahap
+              II</a
+            ><a class="baris-ringkas" href="halaman/pengumuman-ikd.html"
+              ><span class="tanggal">INFO</span>Waspada penipuan aktivasi IKD</a
+            ><a class="baca" href="halaman/pengumuman.html"
+              >Lihat arsip pengumuman →</a
+            >
+          </section>
+          <section class="kartu-kaca">
+            <div class="judul-ikon">
+              <span class="ikon"
+                ><img src="assets/palu-angka.svg" alt="" /></span>
+              <h2>Palu dalam Angka</h2>
+            </div>
+            <p>Mengenal wilayah dan potensi kota.</p>
+            <div class="dua">
+              <div class="stat"><strong>8</strong><span>Kecamatan</span></div>
+              <div class="stat"><strong>46</strong><span>Kelurahan</span></div>
+            </div>
+            <p>
+              <a
+                class="baca"
+                href="https://palukota.bps.go.id/id/publication/2026/02/27/e522637decc8187569900568/palu-municipality-in-figures-2026.html"
+                >Sumber BPS · Kota Palu Dalam Angka ↗</a
+              >
+            </p>
+            <a class="baca" href="halaman/wilayah.html">Wilayah Palu →</a>
+          </section>
+        </div>
+        <img class="aksen-teluk" src="assets/aksen-teluk.svg" alt="" />
+        <div class="isi-beranda">
+          <div class="dua bagian-beranda pembangunan-agenda">
+            <section class="kartu kartu-pembangunan">
+              <h2>Bidang Pembangunan Kota Palu</h2>
+              <p>Enam kategori ringkasan pembangunan</p>
+              <div class="tiga ubin">
+                <span class="ubin-label"><img src="assets/ekonomi.svg" alt="" /><span>Ekonomi &amp; investasi</span></span>
+                <span class="ubin-label"><img src="assets/sosial.svg" alt="" /><span>Sosial kependudukan</span></span>
+                <span class="ubin-label"><img src="assets/infrastruktur.svg" alt="" /><span>Infrastruktur</span></span>
+                <span class="ubin-label"><img src="assets/birokrasi.svg" alt="" /><span>Birokrasi &amp; keuangan</span></span>
+                <span class="ubin-label"><img src="assets/pelayanan-dasar.svg" alt="" /><span>Pelayanan dasar</span></span>
+                <span class="ubin-label"><img src="assets/lingkungan.svg" alt="" /><span>Lingkungan hidup</span></span>
+              </div>
+              <a
+                class="baca"
+                href="https://jdih.palukota.go.id/detail_peraturan/2332"
+                >Acuan program: RPJMD Kota Palu 2025–2029 ↗</a
+              >
+            </section>
+            <section class="kartu kartu-agenda-beranda">
+              <h2>Agenda Kota</h2>
+              <p>Contoh agenda · data simulasi</p>
+              <a class="baris-ringkas" href="halaman/agenda-forum.html"
+                ><span class="tanggal">14</span
+                ><span
+                  ><strong>Forum koordinasi pembangunan</strong><br /><small
+                    >14 Agustus 2027 · 09.00 WITA</small
+                  ></span
+                ></a
+              ><a class="baris-ringkas" href="halaman/agenda-festival.html"
+                ><span class="tanggal">16</span
+                ><span
+                  ><strong>Festival budaya Kota Palu</strong><br /><small
+                    >16 Agustus 2027 · 16.00 WITA</small
+                  ></span
+                ></a
+              ><a class="baris-ringkas" href="halaman/agenda-keliling.html"
+                ><span class="tanggal">20</span
+                ><span
+                  ><strong>Pelayanan administrasi keliling</strong><br /><small
+                    >20 Agustus 2027 · 09.00 WITA</small
+                  ></span
+                ></a
+              ><a class="baca" href="halaman/agenda.html"
+                >Lihat semua agenda →</a
+              >
+            </section>
+          </div>
+          <section>
+            <p class="kategori-kecil">Kanal pemerintah</p>
+            <h2>Portal resmi</h2>
+            <div class="empat">
+              <article class="kartu">
+                <span class="ikon"
+                  ><img src="assets/portal-dukcapil.svg" alt="" /></span>
+                <h3>Dukcapil Kota Palu</h3>
+                <p>Standar layanan KTP, KK, akta, dan KIA.</p>
+                <a class="baca" href="halaman/kependudukan.html"
+                  >Lihat panduan kependudukan →</a
+                >
+              </article>
+              <article class="kartu">
+                <span class="ikon"
+                  ><img src="assets/portal-esiga.svg" alt="" /></span>
+                <h3>e-SIGA</h3>
+                <p>Kanal pengajuan izin tertentu di Kota Palu.</p>
+                <a class="baca" href="https://dpmptsp.palukota.go.id/"
+                  >Bantuan DPMPTSP ↗</a
+                >
+              </article>
+              <article class="kartu">
+                <span class="ikon"
+                  ><img src="assets/portal-jdih.svg" alt="" /></span>
+                <h3>JDIH Kota Palu</h3>
+                <p>Kanal peraturan dan dokumen hukum.</p>
+                <a class="baca" href="https://jdih.palukota.go.id/"
+                  >Buka JDIH Kota Palu ↗</a
+                >
+              </article>
+              <article class="kartu">
+                <span class="ikon"
+                  ><img src="assets/portal-lapor.svg" alt="" /></span>
+                <h3>SP4N-LAPOR!</h3>
+                <p>Pengaduan nasional untuk layanan publik.</p>
+                <a class="baca" href="https://www.lapor.go.id/"
+                  >Buka SP4N-LAPOR! ↗</a
+                >
+              </article>
+            </div>
+          </section>
+          <section data-bagian-berita>
+            <div class="kepala-bagian">
+              <div>
+                <p class="kategori-kecil">Kabar terkini</p>
+                <h2>Berita Kota Palu</h2>
+              </div>
+              <div class="daftar-pil" aria-label="Kategori berita">
+                <button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Semua"
+                  aria-pressed="true"
+                >
+                  Semua</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Wali Kota"
+                  aria-pressed="false"
+                >
+                  Wali Kota</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Ekonomi"
+                  aria-pressed="false"
+                >
+                  Ekonomi</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Pembangunan"
+                  aria-pressed="false"
+                >
+                  Pembangunan
+                </button>
+              </div>
+            </div>
+            <div class="tiga">
+              <article
+                class="kartu kartu-berita"
+                data-kategori-berita="Wali Kota"
+              >
+                <div class="bingkai-berita"><img src="assets/berita-sampah-asli.png" alt="" loading="lazy" /></div>
+                <p class="kategori-kecil">Wali Kota</p>
+                <h3>Pengelolaan sampah dan pembangunan lingkungan kota</h3>
+                <p>
+                  Dukungan pengelolaan persampahan menjadi bagian dari upaya
+                  membangun lingkungan Kota Palu yang lebih bersih.
+                </p>
+                <a class="baca" href="halaman/berita-sampah.html"
+                  >Baca artikel →</a
+                >
+              </article>
+              <article
+                class="kartu kartu-berita"
+                data-kategori-berita="Ekonomi"
+              >
+                <div class="bingkai-berita"><img src="assets/berita-harga-asli.png" alt="" loading="lazy" /></div>
+                <p class="kategori-kecil">Ekonomi</p>
+                <h3>Menjaga stabilitas harga dan daya beli masyarakat</h3>
+                <p>
+                  Pemantauan harga dan ketersediaan bahan pokok mendukung
+                  pengendalian inflasi serta kebutuhan warga.
+                </p>
+                <a class="baca" href="halaman/berita-harga.html"
+                  >Baca artikel →</a
+                >
+              </article>
+              <article
+                class="kartu kartu-berita"
+                data-kategori-berita="Pembangunan"
+              >
+                <div class="bingkai-berita"><img src="assets/berita-tomat-asli.png" alt="" loading="lazy" /></div>
+                <p class="kategori-kecil">Pembangunan</p>
+                <h3>Pertanian perkotaan dan kegiatan menanam di Kawatuna</h3>
+                <p>
+                  Pemanfaatan lahan untuk pertanian perkotaan membuka ruang bagi
+                  kegiatan produktif dan ketahanan pangan lokal.
+                </p>
+                <a class="baca" href="halaman/berita-tomat.html"
+                  >Baca artikel →</a
+                >
+              </article>
+            </div>
+            <div class="berita-akhir">
+              <a class="baca" href="halaman/berita.html">Semua berita →</a>
+            </div>
+          </section>
+          <section id="wilayah-beranda">
+            <div class="wilayah-judul">
+              <p class="kategori-kecil">Wilayah administratif</p>
+              <h2>8 Kecamatan Kota Palu</h2>
+              <p>
+                Lihat luas wilayah dan cakupan kelurahan. Data yang belum
+                terverifikasi ditandai belum tersedia.
+              </p>
+            </div>
+            <div class="pil-wilayah">
+              <button
+                class="pil aktif"
+                type="button"
+                data-pilih-wilayah="0"
+                aria-pressed="true"
+              >
+                Mantikulore</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="1"
+                aria-pressed="false"
+              >
+                Palu Barat</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="2"
+                aria-pressed="false"
+              >
+                Palu Selatan</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="3"
+                aria-pressed="false"
+              >
+                Palu Timur</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="4"
+                aria-pressed="false"
+              >
+                Palu Utara</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="5"
+                aria-pressed="false"
+              >
+                Tatanga</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="6"
+                aria-pressed="false"
+              >
+                Tawaeli</button
+              ><button
+                class="pil"
+                type="button"
+                data-pilih-wilayah="7"
+                aria-pressed="false"
+              >
+                Ulujadi
+              </button>
+            </div>
+            <article class="kartu rincian-wilayah" data-wilayah="0">
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Mantikulore</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>206,80 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>8 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>
+                Layana Indah, Tondo, Talise, Tanamodindi, Lasoani, Poboya,
+                Kawatuna, Talise Valangguni.
+              </p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="1" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu Barat</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>8,28 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>6 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>Ujuna, Balaroa, Kamonji, Baru, Lere, Siranindi.</p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="2" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu Selatan</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>27,38 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>5 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>
+                Tatura Utara, Birobuli Utara, Petobo, Birobuli Selatan, Tatura
+                Selatan.
+              </p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="3" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu Timur</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>7,71 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>5 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>
+                Besusu Barat, Besusu Tengah, Besusu Timur, Lolu Selatan, Lolu
+                Utara.
+              </p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="4" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu Utara</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>29,94 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>5 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>
+                Mamboro, Taipa, Kayumalue Ngapa, Kayumalue Pajeko, Mamboro
+                Barat.
+              </p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="5" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Tatanga</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>14,95 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>6 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>Nunu, Palupi, Tawanjuka, Pengawu, Duyu, Boyaoge.</p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="6" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Tawaeli</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>59,75 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>5 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>Pantoloan, Pantoloan Boya, Baiya, Lambara, Panau.</p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+            <article class="kartu rincian-wilayah" data-wilayah="7" hidden>
+              <div class="kepala-bagian">
+                <h3 class="judul-wilayah"><img src="assets/pin-wilayah.svg" alt="" />Kecamatan Ulujadi</h3>
+                <a
+                  class="baca"
+                  href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  >Luas · BPS 2025 ↗</a
+                >
+              </div>
+              <div class="tiga">
+                <div class="stat">
+                  <strong>Belum diverifikasi</strong
+                  ><span>Jumlah penduduk</span>
+                </div>
+                <div class="stat">
+                  <strong>40,25 km²</strong><span>Luas wilayah</span>
+                </div>
+                <div class="stat">
+                  <strong>6 Kelurahan</strong><span>Cakupan kelurahan</span>
+                </div>
+              </div>
+              <p class="kategori-kecil">
+                <a
+                  class="baca"
+                  href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  >Daftar kelurahan · LPPD 2024 ↗</a
+                >
+              </p>
+              <p>Buluri, Donggala Kodi, Kabonena, Silae, Watusampu, Tipo.</p>
+              <p class="kategori-kecil">Potensi dan keunggulan wilayah</p>
+              <p>
+                Informasi potensi unggulan belum terverifikasi dari sumber resmi
+                yang diperiksa.
+              </p>
+            </article>
+          </section>
+          <div class="dua bagian-beranda">
+            <section class="kartu">
+              <div class="judul-ikon">
+                <span class="ikon"
+                  ><img src="assets/transparansi.svg" alt="" /></span>
+                <div>
+                  <h2>Transparansi Anggaran Daerah</h2>
+                  <p>APBD dan laporan keuangan Pemerintah Kota Palu</p>
+                </div>
+              </div>
+              <div class="dua">
+                <div class="stat">
+                  <h3>APBD Kota Palu 2026</h3>
+                  <p>Peraturan daerah tentang APBD tahun 2026.</p>
+                  <a
+                    class="baca"
+                    href="https://jdih.palukota.go.id/detail_peraturan/2298"
+                    >Buka dokumen ↗</a
+                  >
+                </div>
+                <div class="stat">
+                  <h3>LKPD Kota Palu 2024</h3>
+                  <p>Laporan keuangan pemerintah daerah yang telah diaudit.</p>
+                  <a
+                    class="baca"
+                    href="https://palukota.go.id/wp-content/uploads/2025/11/LKPD-AUDITED-baruuuu2024.pdf"
+                    >Buka dokumen ↗</a
+                  >
+                </div>
+              </div>
+              <a class="baca" href="halaman/dokumen.html"
+                >Jelajahi transparansi &amp; dokumen →</a
+              >
+            </section>
+            <section class="kartu survey-card" id="penilaian">
+              <div class="judul-ikon">
+                <span class="ikon"
+                  ><img src="assets/penilaian.svg" alt="" /></span>
+                <div>
+                  <h2>Penilaian Portal Resmi</h2>
+                  <p>Simulasi penilaian portal</p>
+                </div>
+              </div>
+              <p>
+                Bagaimana pengalaman Anda mengakses informasi dan layanan Kota
+                Palu?
+              </p>
+              <div class="rating" aria-label="Penilaian bintang">
+                <button
+                  type="button"
+                  data-bintang="1"
+                  aria-label="1 bintang"
+                  aria-pressed="false"
+                >
+                  ☆</button
+                ><button
+                  type="button"
+                  data-bintang="2"
+                  aria-label="2 bintang"
+                  aria-pressed="false"
+                >
+                  ☆</button
+                ><button
+                  type="button"
+                  data-bintang="3"
+                  aria-label="3 bintang"
+                  aria-pressed="false"
+                >
+                  ☆</button
+                ><button
+                  type="button"
+                  data-bintang="4"
+                  aria-label="4 bintang"
+                  aria-pressed="false"
+                >
+                  ☆</button
+                ><button
+                  type="button"
+                  data-bintang="5"
+                  aria-label="5 bintang"
+                  aria-pressed="false"
+                >
+                  ☆
+                </button>
+              </div>
+              <form class="survey-form">
+                <input
+                  name="masukan"
+                  maxlength="300"
+                  aria-label="Masukan opsional"
+                  placeholder="Masukan (opsional)"
+                /><button class="tombol utama" disabled>Kirim</button>
+              </form>
+              <p role="status" class="status">
+                Pilih satu bintang untuk mengaktifkan tombol Kirim.
+              </p>
+              <button class="tombol utama" type="button" data-ulangi hidden>
+                Ulangi
+              </button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer" id="footer"></footer>
+  </body>
+</html>

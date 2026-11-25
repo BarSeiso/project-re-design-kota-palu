@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Berita / Daftar artikel | Pemerintah Kota Palu</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../data-pencarian.js"></script>
+    <script defer src="../script.js"></script>
+  </head>
+  <body data-root=".." data-menu="berita">
+    <a class="lompat" href="#utama">Lewati ke konten utama</a>
+    <header class="kepala" id="kepala"></header>
+    <main class="halaman" id="utama">
+      <div class="header-foto" aria-hidden="true">
+        <img src="../assets/teluk-palu.jpg" alt="" />
+      </div>
+      <div class="wadah">
+        <header class="tajuk kaca tajuk-230">
+          <nav class="breadcrumb" aria-label="Jejak navigasi">
+            <a class="remah" href="../index.html">Beranda</a>
+            <span aria-hidden="true">/</span> Berita
+          </nav>
+          <h1>Berita Kota Palu</h1>
+          <p>
+            Publikasi kegiatan pemerintah, kebijakan, dan informasi pembangunan
+            daerah.
+          </p>
+        </header>
+        <div class="konten">
+          <section data-bagian-berita>
+            <div class="kartu kaca cari-berita">
+              <form id="form-berita">
+                <img class="ikon-cari-form" src="../assets/pencarian.svg" alt="" />
+                <input
+                  aria-label="Kata kunci berita"
+                  type="search"
+                  placeholder="Cari judul atau kata kunci berita…"
+                /><button class="tombol utama">Cari</button>
+              </form>
+              <div class="daftar-pil" aria-label="Kategori berita">
+                <button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Semua"
+                  aria-pressed="true"
+                >
+                  Semua</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Wali Kota"
+                  aria-pressed="false"
+                >
+                  Wali Kota</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Ekonomi"
+                  aria-pressed="false"
+                >
+                  Ekonomi</button
+                ><button
+                  class="pil"
+                  type="button"
+                  data-filter-berita="Pembangunan"
+                  aria-pressed="false"
+                >
+                  Pembangunan
+                </button>
+              </div>
+            </div>
+            <div class="kolom-isi kolom-artikel daftar-berita">
+              <div>
+                <div class="kepala-bagian">
+                  <h2>Kabar terbaru</h2>
+                  <span data-jumlah-artikel aria-live="polite">3 artikel</span>
+                </div>
+                <div class="dua">
+                  <article
+                    class="kartu kartu-berita"
+                    data-kategori-berita="Wali Kota"
+                  >
+                    <div class="bingkai-berita"><img
+                      src="../assets/berita-sampah-asli.png"
+                      alt=""
+                      loading="lazy"
+                    /></div>
+                    <p class="kategori-kecil">Wali Kota</p>
+                    <h3>Pengelolaan sampah dan pembangunan lingkungan kota</h3>
+                    <p>
+                      Dukungan pengelolaan persampahan menjadi bagian dari upaya
+                      membangun lingkungan Kota Palu yang lebih bersih.
+                    </p>
+                    <a class="baca" href="berita-sampah.html">Baca artikel →</a>
+                  </article>
+                  <article
+                    class="kartu kartu-berita"
+                    data-kategori-berita="Ekonomi"
+                  >
+                    <div class="bingkai-berita"><img
+                      src="../assets/berita-harga-asli.png"
+                      alt=""
+                      loading="lazy"
+                    /></div>
+                    <p class="kategori-kecil">Ekonomi</p>
+                    <h3>Menjaga stabilitas harga dan daya beli masyarakat</h3>
+                    <p>
+                      Pemantauan harga dan ketersediaan bahan pokok mendukung
+                      pengendalian inflasi serta kebutuhan warga.
+                    </p>
+                    <a class="baca" href="berita-harga.html">Baca artikel →</a>
+                  </article>
+                  <article
+                    class="kartu kartu-berita"
+                    data-kategori-berita="Pembangunan"
+                  >
+                    <div class="bingkai-berita"><img
+                      src="../assets/berita-tomat-asli.png"
+                      alt=""
+                      loading="lazy"
+                    /></div>
+                    <p class="kategori-kecil">Pembangunan</p>
+                    <h3>
+                      Pertanian perkotaan dan kegiatan menanam di Kawatuna
+                    </h3>
+                    <p>
+                      Pemanfaatan lahan untuk pertanian perkotaan membuka ruang
+                      bagi kegiatan produktif dan ketahanan pangan lokal.
+                    </p>
+                    <a class="baca" href="berita-tomat.html">Baca artikel →</a>
+                  </article>
+                </div>
+                <p class="akhir-daftar">
+                  Anda telah melihat semua berita terbaru.
+                </p>
+              </div>
+              <aside class="kartu kartu-biru info-warga">
+                <h2>Informasi untuk warga</h2>
+                <p>Temukan pengumuman dan jadwal kegiatan Kota Palu.</p>
+                <a class="baca" href="pengumuman.html">Lihat pengumuman →</a>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer" id="footer"></footer>
+  </body>
+</html>
