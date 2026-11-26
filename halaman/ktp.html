@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <style>@view-transition { navigation: auto; }</style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KTP-el · Pertama kali | Pemerintah Kota Palu</title>
@@ -14,6 +18,7 @@
   <body data-root=".." data-menu="layanan">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
     <header class="kepala" id="kepala"></header>
+
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
         <img src="../assets/teluk-palu.jpg" alt="" />
@@ -30,95 +35,113 @@
           </nav>
           <h1>KTP elektronik (KTP-el)</h1>
           <p>
-            Panduan untuk WNI • pilih kasus Anda dan periksa syarat sebelum
-            mengurus.
+            Panduan untuk WNI • pilih jenis pengurusan dan periksa syarat
+            sebelum datang ke loket.
           </p>
         </header>
+
         <div class="konten">
-          <section id="bagian-4411-6006" class="tumpuk">
-            <section id="bagian-4411-6007" class="kartu isi-kartu">
-              <h3>Pilih jenis pengurusan</h3>
-              <div class="daftar-pil" data-keluarga="ktp" aria-label="Pilihan pengurusan">
-                <span id="bagian-4441-2096" class="pil aktif" aria-current="page">Pertama kali</span>
-                <a class="pil" href="ktp-hilang.html">Hilang</a
-                ><a class="pil" href="ktp-rusak.html">Rusak</a
-                ><a class="pil" href="ktp-ubah-data.html">Ubah data</a>
+          <div class="tumpuk">
+            <section class="kartu">
+              <h2>Pilih jenis pengurusan</h2>
+              <div
+                class="daftar-pil"
+                data-keluarga="ktp"
+                aria-label="Pilihan pengurusan KTP-el"
+              >
+                <span class="pil aktif" aria-current="page">Pertama kali</span>
+                <a class="pil" href="ktp-hilang.html">Hilang</a>
+                <a class="pil" href="ktp-rusak.html">Rusak</a>
+                <a class="pil" href="ktp-ubah-data.html">Ubah data</a>
               </div>
             </section>
-            <section id="bagian-4411-6018" class="susun">
-              <div class="kolom-isi kolom-panduan">
-                <section id="bagian-4411-6019" class="tumpuk-kartu">
-                  <section id="bagian-4411-6020" class="kartu isi-kartu">
-                    <h2>Perekaman KTP-el pertama kali</h2>
-                    <h3>Syarat perekaman</h3>
-                    <p>
-                      Untuk perekaman, siapkan fotokopi Kartu Keluarga (KK),
-                      fotokopi akta kelahiran, serta nomor HP dan alamat email.
-                      Syarat usia adalah 17 tahun, sudah menikah, atau pernah
-                      menikah.
-                    </p>
-                    <h3>Syarat penerbitan baru</h3>
-                    <p>
-                      Untuk penerbitan baru, standar mencantumkan fotokopi KK
-                      serta nomor HP dan alamat email. Jika belum pernah
-                      merekam, datang untuk perekaman terlebih dahulu.
-                    </p>
-                  </section>
-                  <section id="bagian-4411-6026" class="kartu isi-kartu">
-                    <h2>Langkah pengurusan</h2>
-                    <p>
-                      1. Bawa berkas ke loket Dukcapil.<br />2. Petugas
-                      memeriksa kelengkapan berkas dan melakukan perekaman.<br />3.
-                      Ikuti arahan petugas untuk penerbitan KTP-el.
-                    </p>
-                    <h3>Waktu dan biaya</h3>
-                    <p>
-                      Gratis. Standar 2025 menargetkan 1 jam untuk perekaman dan
-                      1 jam untuk penerbitan, masing-masing sejak berkas lengkap
-                      diterima. Ini bukan total waktu kunjungan.
-                    </p>
-                  </section>
+
+            <div class="kolom-isi kolom-panduan">
+              <div class="tumpuk-kartu">
+                <section class="kartu">
+                  <h2>Perekaman KTP-el pertama kali</h2>
+                  <h3>Syarat perekaman</h3>
+                  <p style="margin-bottom: 14px">
+                    Siapkan fotokopi Kartu Keluarga (KK), fotokopi akta
+                    kelahiran, serta nomor HP dan alamat email aktif. Syarat
+                    usia adalah telah berusia 17 tahun, sudah menikah, atau
+                    pernah menikah.
+                  </p>
+                  <h3>Syarat penerbitan baru</h3>
+                  <p>
+                    Untuk penerbitan kartu baru, standar pelayanan mencantumkan
+                    fotokopi KK serta nomor HP dan alamat email. Jika belum
+                    pernah merekam biometrik, lakukan perekaman terlebih dahulu.
+                  </p>
                 </section>
-                <section id="bagian-4411-6031" class="tumpuk-kartu">
-                  <section id="bagian-4411-6032" class="kartu isi-kartu">
-                    <h2>Lanjutkan pengurusan</h2>
-                    <p>
-                      Belum pernah merekam? Datang untuk perekaman. Penerbitan
-                      kartu merupakan tahap layanan tersendiri.
-                    </p>
-                    <a class="tautan-tombol utama tombol-lebar" href="#bagian-4411-6036"
-                      >Lihat lokasi layanan ↓</a
-                    >
-                  </section>
+
+                <section class="kartu">
+                  <h2>Langkah pengurusan</h2>
+                  <ol class="daftar-langkah">
+                    <li>Bawa berkas persyaratan ke loket pelayanan Dukcapil.</li>
+                    <li>
+                      Petugas memeriksa kelengkapan berkas dan melakukan
+                      perekaman biometrik.
+                    </li>
+                    <li>
+                      Ikuti arahan petugas untuk tahapan penerbitan kartu
+                      KTP-el.
+                    </li>
+                  </ol>
+                  <h3>Waktu dan biaya</h3>
+                  <p>
+                    Gratis (Rp0). Standar pelayanan 2025 menargetkan 1 jam untuk
+                    perekaman dan 1 jam untuk penerbitan sejak berkas lengkap
+                    diterima (belum termasuk antrean kunjungan).
+                  </p>
                 </section>
               </div>
-            </section>
-            <section id="bagian-4411-6036" class="kartu isi-kartu">
+
+              <aside class="tumpuk-kartu">
+                <section class="kartu">
+                  <h2>Lanjutkan pengurusan</h2>
+                  <p style="margin-bottom: 16px">
+                    Belum pernah melakukan perekaman? Datang langsung ke loket
+                    perekaman Dukcapil Kota Palu.
+                  </p>
+                  <a
+                    class="tautan-tombol utama tombol-lebar"
+                    href="#lokasi-layanan"
+                    >Lihat lokasi layanan ↓</a
+                  >
+                </section>
+              </aside>
+            </div>
+
+            <section id="lokasi-layanan" class="kartu">
               <h2>Lokasi layanan</h2>
               <p>
-                Alamat pada standar 2025: Jl. Balai Kota No. 1, Palu. Konfirmasi
-                titik loket sebelum datang.
+                Alamat pada standar pelayanan 2025: Jl. Balai Kota No. 1, Kota
+                Palu. Konfirmasikan titik loket dan jam pelayanan sebelum datang
+                melalui WhatsApp resmi Dukcapil.
               </p>
-              <p>
-                Konfirmasi jam loket sebelum datang melalui WhatsApp resmi
-                Dukcapil.
+              <p style="margin-top: 16px">
+                <a class="tautan-tombol" href="https://wa.me/6285222254370"
+                  >Tanya Dukcapil via WhatsApp ↗</a
+                >
               </p>
-              <a class="tautan-tombol" href="https://wa.me/6285222254370"
-                >Tanya Dukcapil via WhatsApp ↗</a
-              >
             </section>
-            <a
-              class="baca"
-              href="https://dukcapil.palukota.go.id/one/wp-content/uploads/2025/10/SK-STANDAR-PELAYANAN-DISDUKCAPIL-2025-3.pdf#page=17"
-              >Buka standar resmi Dukcapil 2025 (PDF) ↗ • diperiksa 14 Nov
-              2026</a
-            ><a class="baca" href="kependudukan.html"
-              >← Kembali ke panduan dokumen kependudukan</a
-            >
-          </section>
+
+            <div class="tautan-bawah">
+              <a
+                class="baca"
+                href="https://dukcapil.palukota.go.id/one/wp-content/uploads/2025/10/SK-STANDAR-PELAYANAN-DISDUKCAPIL-2025-3.pdf#page=17"
+                >Buka standar resmi Dukcapil 2025 (PDF) ↗</a
+              >
+              <a class="baca" href="kependudukan.html"
+                >← Kembali ke panduan dokumen kependudukan</a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </main>
+
     <footer class="footer" id="footer"></footer>
   </body>
 </html>

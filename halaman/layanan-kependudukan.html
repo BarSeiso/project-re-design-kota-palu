@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <style>@view-transition { navigation: auto; }</style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Layanan Publik · Kependudukan | Pemerintah Kota Palu</title>
@@ -14,6 +18,7 @@
   <body data-root=".." data-menu="layanan">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
     <header class="kepala" id="kepala"></header>
+
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
         <img src="../assets/teluk-palu.jpg" alt="" />
@@ -29,40 +34,51 @@
           <h1>Layanan kependudukan</h1>
           <p>Temukan syarat, langkah, dan kanal resmi sesuai kebutuhan Anda.</p>
         </header>
+
         <div class="konten">
-          <section id="bagian-4411-9029" class="tumpuk">
-            <section id="bagian-4411-9030" class="kartu isi-kartu">
-              <h3>Pilih kategori</h3>
-              <div class="daftar-pil" data-keluarga="layanan" aria-label="Pilihan kategori">
+          <div class="tumpuk">
+            <section class="kartu">
+              <h2>Pilih kategori layanan</h2>
+              <div
+                class="daftar-pil"
+                data-keluarga="layanan"
+                aria-label="Pilihan kategori layanan"
+              >
                 <a class="pil" href="layanan.html">Semua</a>
-                <span id="bagian-4441-2066" class="pil aktif" aria-current="page">Kependudukan</span>
-                <a class="pil" href="layanan-perizinan.html">Perizinan usaha</a
-                ><a class="pil" href="layanan-pengaduan.html">Pengaduan</a>
+                <span class="pil aktif" aria-current="page">Kependudukan</span>
+                <a class="pil" href="layanan-perizinan.html">Perizinan usaha</a>
+                <a class="pil" href="layanan-pengaduan.html">Pengaduan</a>
               </div>
             </section>
-            <h2>Kependudukan</h2>
-            <section id="bagian-4411-9042" class="tumpuk">
-              <a id="bagian-4411-9043" class="kartu kartu-daftar" href="ktp.html">
-                    <span class="label-layanan" id="bagian-4411-9044">KEPENDUDUKAN</span>
-                    <h3>KTP elektronik (KTP-el)</h3>
-                  <p>Perekaman pertama kali, penggantian KTP yang hilang atau
-                  rusak, dan perubahan data.</p>
+
+            <section class="tumpuk">
+              <h2>Daftar layanan kependudukan</h2>
+              <div class="dua">
+                <a class="kartu kartu-daftar" href="ktp.html">
+                  <span class="label-layanan">KEPENDUDUKAN</span>
+                  <h3>KTP elektronik (KTP-el)</h3>
+                  <p>
+                    Perekaman pertama kali, penggantian KTP yang hilang atau
+                    rusak, dan perubahan data.
+                  </p>
                   <span class="aksi-daftar">Lihat panduan →</span>
                 </a>
-            </section>
-            <section id="bagian-4411-9049" class="tumpuk">
-              <a id="bagian-4411-9050" class="kartu kartu-daftar" href="kependudukan.html">
-                    <span class="label-layanan" id="bagian-4411-9051">DAFTAR KEPENDUDUKAN</span>
-                    <h3>Kartu Keluarga, akta, KIA dan pindah penduduk</h3>
-                  <p>Jelajahi layanan dan persiapan dasar untuk dokumen
-                  kependudukan lainnya.</p>
+                <a class="kartu kartu-daftar" href="kependudukan.html">
+                  <span class="label-layanan">DAFTAR KEPENDUDUKAN</span>
+                  <h3>Kartu Keluarga, akta, KIA dan pindah penduduk</h3>
+                  <p>
+                    Jelajahi layanan dan persiapan dasar untuk dokumen
+                    kependudukan lainnya.
+                  </p>
                   <span class="aksi-daftar">Lihat dokumen lainnya →</span>
                 </a>
+              </div>
             </section>
-          </section>
+          </div>
         </div>
       </div>
     </main>
+
     <footer class="footer" id="footer"></footer>
   </body>
 </html>

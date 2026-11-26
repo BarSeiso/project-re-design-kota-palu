@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <style>@view-transition { navigation: auto; }</style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KTP-el · Hilang | Pemerintah Kota Palu</title>
@@ -14,6 +18,7 @@
   <body data-root=".." data-menu="layanan">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
     <header class="kepala" id="kepala"></header>
+
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
         <img src="../assets/teluk-palu.jpg" alt="" />
@@ -30,89 +35,107 @@
           </nav>
           <h1>KTP elektronik (KTP-el)</h1>
           <p>
-            Panduan untuk WNI • pilih kasus Anda dan periksa syarat sebelum
-            mengurus.
+            Panduan untuk WNI • pilih jenis pengurusan dan periksa syarat
+            sebelum datang ke loket.
           </p>
         </header>
+
         <div class="konten">
-          <section id="bagian-4411-9449" class="tumpuk">
-            <section id="bagian-4411-9450" class="kartu isi-kartu">
-              <h3>Pilih jenis pengurusan</h3>
-              <div class="daftar-pil" data-keluarga="ktp" aria-label="Pilihan pengurusan">
+          <div class="tumpuk">
+            <section class="kartu">
+              <h2>Pilih jenis pengurusan</h2>
+              <div
+                class="daftar-pil"
+                data-keluarga="ktp"
+                aria-label="Pilihan pengurusan KTP-el"
+              >
                 <a class="pil" href="ktp.html">Pertama kali</a>
-                <span id="bagian-4441-2110" class="pil aktif" aria-current="page">Hilang</span>
-                <a class="pil" href="ktp-rusak.html">Rusak</a
-                ><a class="pil" href="ktp-ubah-data.html">Ubah data</a>
+                <span class="pil aktif" aria-current="page">Hilang</span>
+                <a class="pil" href="ktp-rusak.html">Rusak</a>
+                <a class="pil" href="ktp-ubah-data.html">Ubah data</a>
               </div>
             </section>
-            <section id="bagian-4411-9461" class="susun">
-              <div class="kolom-isi kolom-panduan">
-                <section id="bagian-4411-9462" class="tumpuk-kartu">
-                  <section id="bagian-4411-9463" class="kartu isi-kartu">
-                    <h2>Ganti KTP-el yang hilang</h2>
-                    <h3>Persyaratan</h3>
-                    <p>
-                      KTP-el hilang: siapkan surat kehilangan dari kepolisian.
-                      Untuk kondisi tambahan seperti pindah domisili, periksa
-                      standar resmi atau tanyakan Dukcapil.
-                    </p>
-                  </section>
-                  <section id="bagian-4411-9467" class="kartu isi-kartu">
-                    <h2>Langkah pengurusan</h2>
-                    <p>
-                      1. Siapkan dokumen untuk kasus yang dipilih.<br />2.
-                      Ajukan berkas agar petugas memeriksa kelengkapannya.<br />3.
-                      Setelah diverifikasi, ikuti proses penerbitan pengganti.
-                    </p>
-                    <h3>Waktu dan biaya</h3>
-                    <p>
-                      Gratis. Target penerbitan pada standar 2025 adalah 1 jam
-                      sejak permohonan diterima lengkap. Konfirmasi pelaksanaan
-                      dan ketersediaan layanan sebelum datang.
-                    </p>
-                  </section>
+
+            <div class="kolom-isi kolom-panduan">
+              <div class="tumpuk-kartu">
+                <section class="kartu">
+                  <h2>Ganti KTP-el yang hilang</h2>
+                  <h3>Persyaratan</h3>
+                  <p>
+                    Untuk penggantian KTP-el yang hilang, siapkan surat
+                    keterangan kehilangan dari kepolisian serta fotokopi KK.
+                    Jika sekaligus pindah domisili atau ubah data, periksa
+                    persyaratan tambahan pada standar resmi Dukcapil.
+                  </p>
                 </section>
-                <section id="bagian-4411-9472" class="tumpuk-kartu">
-                  <section id="bagian-4411-9473" class="kartu isi-kartu">
-                    <h2>Lanjutkan pengurusan</h2>
-                    <p>
-                      Ajukan penerbitan pengganti sesuai kasus. Panduan ini
-                      tidak mengharuskan perekaman ulang untuk semua
-                      penggantian.
-                    </p>
-                    <a class="tautan-tombol utama tombol-lebar" href="#bagian-4411-9477"
-                      >Lihat lokasi layanan ↓</a
-                    >
-                  </section>
+
+                <section class="kartu">
+                  <h2>Langkah pengurusan</h2>
+                  <ol class="daftar-langkah">
+                    <li>Siapkan surat kehilangan kepolisian dan berkas pendukung.</li>
+                    <li>
+                      Ajukan berkas di loket agar petugas memeriksa
+                      kelengkapannya.
+                    </li>
+                    <li>
+                      Setelah diverifikasi, ikuti proses pencetakan kartu
+                      pengganti.
+                    </li>
+                  </ol>
+                  <h3>Waktu dan biaya</h3>
+                  <p>
+                    Gratis (Rp0). Target penerbitan pada standar 2025 adalah 1
+                    jam sejak permohonan diterima lengkap. Konfirmasikan
+                    ketersediaan blangko dan jam layanan sebelum datang.
+                  </p>
                 </section>
               </div>
-            </section>
-            <section id="bagian-4411-9477" class="kartu isi-kartu">
+
+              <aside class="tumpuk-kartu">
+                <section class="kartu">
+                  <h2>Lanjutkan pengurusan</h2>
+                  <p style="margin-bottom: 16px">
+                    Penggantian karena hilang tanpa perubahan biometrik umumnya
+                    tidak memerlukan perekaman ulang.
+                  </p>
+                  <a
+                    class="tautan-tombol utama tombol-lebar"
+                    href="#lokasi-layanan"
+                    >Lihat lokasi layanan ↓</a
+                  >
+                </section>
+              </aside>
+            </div>
+
+            <section id="lokasi-layanan" class="kartu">
               <h2>Lokasi layanan</h2>
               <p>
-                Alamat pada standar 2025: Jl. Balai Kota No. 1, Palu. Konfirmasi
-                titik loket sebelum datang.
+                Alamat pada standar pelayanan 2025: Jl. Balai Kota No. 1, Kota
+                Palu. Konfirmasikan titik loket dan jam pelayanan sebelum datang
+                melalui WhatsApp resmi Dukcapil.
               </p>
-              <p>
-                Konfirmasi jam loket sebelum datang melalui WhatsApp resmi
-                Dukcapil.
+              <p style="margin-top: 16px">
+                <a class="tautan-tombol" href="https://wa.me/6285222254370"
+                  >Tanya Dukcapil via WhatsApp ↗</a
+                >
               </p>
-              <a class="tautan-tombol" href="https://wa.me/6285222254370"
-                >Tanya Dukcapil via WhatsApp ↗</a
-              >
             </section>
-            <a
-              class="baca"
-              href="https://dukcapil.palukota.go.id/one/wp-content/uploads/2025/10/SK-STANDAR-PELAYANAN-DISDUKCAPIL-2025-3.pdf#page=13"
-              >Buka standar resmi Dukcapil 2025 (PDF) ↗ • diperiksa 14 Nov
-              2026</a
-            ><a class="baca" href="kependudukan.html"
-              >← Kembali ke panduan dokumen kependudukan</a
-            >
-          </section>
+
+            <div class="tautan-bawah">
+              <a
+                class="baca"
+                href="https://dukcapil.palukota.go.id/one/wp-content/uploads/2025/10/SK-STANDAR-PELAYANAN-DISDUKCAPIL-2025-3.pdf#page=13"
+                >Buka standar resmi Dukcapil 2025 (PDF) ↗</a
+              >
+              <a class="baca" href="kependudukan.html"
+                >← Kembali ke panduan dokumen kependudukan</a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </main>
+
     <footer class="footer" id="footer"></footer>
   </body>
 </html>

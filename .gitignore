@@ -5,6 +5,10 @@
 AGENTS.md
 CLAUDE.md
 *.agent.md
+.agent/
+.agents/
+.claude/
+.codex/
 .gemini/
 .antigravity/
 .cursor/

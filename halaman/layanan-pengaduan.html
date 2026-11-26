@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <style>@view-transition { navigation: auto; }</style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Layanan Publik · Pengaduan | Pemerintah Kota Palu</title>
@@ -14,6 +18,7 @@
   <body data-root=".." data-menu="layanan">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
     <header class="kepala" id="kepala"></header>
+
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
         <img src="../assets/teluk-palu.jpg" alt="" />
@@ -29,33 +34,42 @@
           <h1>Pengaduan layanan publik</h1>
           <p>Temukan syarat, langkah, dan kanal resmi sesuai kebutuhan Anda.</p>
         </header>
+
         <div class="konten">
-          <section id="bagian-4411-9198" class="tumpuk">
-            <section id="bagian-4411-9199" class="kartu isi-kartu">
-              <h3>Pilih kategori</h3>
-              <div class="daftar-pil" data-keluarga="layanan" aria-label="Pilihan kategori">
-                <a class="pil" href="layanan.html">Semua</a
-                ><a class="pil" href="layanan-kependudukan.html">Kependudukan</a
-                ><a class="pil" href="layanan-perizinan.html"
-                  >Perizinan usaha</a
-                >
-                <span id="bagian-4441-2094" class="pil aktif" aria-current="page">Pengaduan</span>
+          <div class="tumpuk">
+            <section class="kartu">
+              <h2>Pilih kategori layanan</h2>
+              <div
+                class="daftar-pil"
+                data-keluarga="layanan"
+                aria-label="Pilihan kategori layanan"
+              >
+                <a class="pil" href="layanan.html">Semua</a>
+                <a class="pil" href="layanan-kependudukan.html">Kependudukan</a>
+                <a class="pil" href="layanan-perizinan.html">Perizinan usaha</a>
+                <span class="pil aktif" aria-current="page">Pengaduan</span>
               </div>
             </section>
-            <h2>Pengaduan</h2>
-            <section id="bagian-4411-9211" class="tumpuk">
-              <a id="bagian-4411-9212" class="kartu kartu-daftar" href="pengaduan.html">
-                    <span class="label-layanan" id="bagian-4411-9213">PENGADUAN</span>
-                    <h3>Lapor masalah di Palu</h3>
-                  <p>Siapkan lokasi dan kronologi untuk melaporkan masalah layanan
-                  atau fasilitas umum.</p>
+
+            <section class="tumpuk">
+              <h2>Kanal pengaduan warga</h2>
+              <div class="baris-kartu">
+                <a class="kartu kartu-daftar" href="pengaduan.html">
+                  <span class="label-layanan">PENGADUAN</span>
+                  <h3>Lapor masalah di Palu</h3>
+                  <p>
+                    Siapkan lokasi dan kronologi untuk melaporkan masalah
+                    layanan atau fasilitas umum.
+                  </p>
                   <span class="aksi-daftar">Lihat panduan →</span>
                 </a>
+              </div>
             </section>
-          </section>
+          </div>
         </div>
       </div>
     </main>
+
     <footer class="footer" id="footer"></footer>
   </body>
 </html>

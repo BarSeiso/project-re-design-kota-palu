@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <style>@view-transition { navigation: auto; }</style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Layanan Publik · Perizinan usaha | Pemerintah Kota Palu</title>
@@ -14,6 +18,7 @@
   <body data-root=".." data-menu="layanan">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
     <header class="kepala" id="kepala"></header>
+
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
         <img src="../assets/teluk-palu.jpg" alt="" />
@@ -29,36 +34,49 @@
           <h1>Perizinan usaha</h1>
           <p>Temukan syarat, langkah, dan kanal resmi sesuai kebutuhan Anda.</p>
         </header>
+
         <div class="konten">
-          <section id="bagian-4411-9117" class="tumpuk">
-            <section id="bagian-4411-9118" class="kartu isi-kartu">
-              <h3>Pilih kategori</h3>
-              <div class="daftar-pil" data-keluarga="layanan" aria-label="Pilihan kategori">
-                <a class="pil" href="layanan.html">Semua</a
-                ><a class="pil" href="layanan-kependudukan.html"
-                  >Kependudukan</a
+          <div class="tumpuk">
+            <section class="kartu">
+              <h2>Pilih kategori layanan</h2>
+              <div
+                class="daftar-pil"
+                data-keluarga="layanan"
+                aria-label="Pilihan kategori layanan"
+              >
+                <a class="pil" href="layanan.html">Semua</a>
+                <a class="pil" href="layanan-kependudukan.html">Kependudukan</a>
+                <span class="pil aktif" aria-current="page"
+                  >Perizinan usaha</span
                 >
-                <span id="bagian-4441-2080" class="pil aktif" aria-current="page">Perizinan usaha</span>
                 <a class="pil" href="layanan-pengaduan.html">Pengaduan</a>
               </div>
             </section>
-            <h2>Perizinan usaha</h2>
-            <section id="bagian-4411-9130" class="tumpuk">
-              <a id="bagian-4411-9131" class="kartu kartu-daftar" href="nib.html">
-                    <span class="label-layanan" id="bagian-4411-9132">PERIZINAN USAHA</span>
-                    <h3>Urus Nomor Induk Berusaha (NIB)</h3>
-                  <p>Siapkan data usaha dan ketahui kapan menggunakan OSS atau
-                  e-SIGA.</p>
+
+            <section class="tumpuk">
+              <h2>Daftar layanan perizinan usaha</h2>
+              <div class="baris-kartu">
+                <a class="kartu kartu-daftar" href="nib.html">
+                  <span class="label-layanan">PERIZINAN USAHA</span>
+                  <h3>Urus Nomor Induk Berusaha (NIB)</h3>
+                  <p>
+                    Siapkan data usaha dan ketahui kapan menggunakan OSS atau
+                    e-SIGA.
+                  </p>
                   <span class="aksi-daftar">Lihat panduan →</span>
                 </a>
+              </div>
+              <div class="tautan-bawah">
+                <a class="baca" href="https://dpmptsp.palukota.go.id/"
+                  >Buka portal resmi DPMPTSP Kota Palu ↗</a
+                >
+              </div>
             </section>
-            <a class="baca" href="https://dpmptsp.palukota.go.id/"
-              >Buka portal resmi DPMPTSP ↗</a
-            >
-          </section>
+          </div>
         </div>
       </div>
     </main>
+
     <footer class="footer" id="footer"></footer>
   </body>
 </html>
