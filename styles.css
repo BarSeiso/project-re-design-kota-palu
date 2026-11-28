@@ -11,40 +11,58 @@
 
 :root {
   /* Palet Warna Utama Portal Pemerintahan */
-  --latar: #f2f6fa;
+  --latar: #e8f1fb;
   --permukaan: #ffffff;
   --tinta: #14263d;
-  --redup: #4a5d73;
-  --biru: #175cd3;
-  --biru-gelap: #0d47a8;
+  --redup: #3b4d63;
+  --biru: #114fb8;
+  --biru-gelap: #0b3c91;
   --biru-muda: #eaf2ff;
-  --biru-sorot: #dce9fc;
+  --biru-sorot: #d9e8fc;
   --merah: #b91c1c;
   --hijau: #1f8a5b;
   --emas-latar: #fff3cd;
   --emas-tinta: #b45309;
-  --garis: #d8e4f0;
-  --garis-kuat: #b8cde2;
+  --garis: #d0e0f0;
+  --garis-kuat: #adc5df;
 
-  /* Tier 1: Floating Glass (Kontrol melayang di atas foto/hero - Apple HIG) */
+  /* Tier 1: Floating Liquid Glass (Navbar, Kontrol Hero, Tajuk) */
   --kaca-latar: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.76),
-    rgba(236, 245, 255, 0.62)
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(235, 246, 255, 0.38) 52%,
+    rgba(255, 255, 255, 0.50) 100%
   );
-  --kaca-latar-padat: rgba(255, 255, 255, 0.90);
+  --kaca-latar-padat: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(238, 247, 255, 0.64) 100%
+  );
   --kaca-tajuk: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.88),
-    rgba(241, 247, 255, 0.80)
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(236, 246, 255, 0.54) 100%
   );
-  --kaca-garis: rgba(255, 255, 255, 0.82);
-  --kaca-blur: blur(16px) saturate(140%);
-  --kaca-kilau: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --kaca-kartu: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(240, 248, 255, 0.56) 58%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  --kaca-garis: rgba(255, 255, 255, 0.80);
+  --kaca-blur: blur(22px) saturate(185%) brightness(1.04);
+  --kaca-kilau:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 1px 0 1px rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 3px rgba(17, 79, 184, 0.10);
 
-  /* Tier 2: Transient Acrylic (Dropdown, Drawer & Dialog - Fluent Acrylic) */
-  --akrilik-latar: rgba(248, 251, 255, 0.92);
-  --akrilik-blur: blur(24px) saturate(130%);
+  /* Tier 2: Transient Fluent Acrylic (Dropdown, Drawer & Dialog) */
+  --akrilik-latar: linear-gradient(
+    150deg,
+    rgba(250, 253, 255, 0.82),
+    rgba(235, 245, 255, 0.72)
+  );
+  --akrilik-blur: blur(28px) saturate(180%) brightness(1.03);
 
   /* Ukuran, Radius & Bayangan Konsisten */
   --lebar: 1624px;
@@ -57,9 +75,9 @@
   --ikon-md: 24px;
   --ikon-kotak: 44px;
 
-  --bayangan-kartu: 0 6px 20px rgba(20, 38, 61, 0.06);
-  --bayangan-melayang: 0 10px 28px rgba(20, 38, 61, 0.11);
-  --bayangan-dialog: 0 24px 64px rgba(11, 24, 43, 0.24);
+  --bayangan-kartu: 0 10px 30px -6px rgba(15, 38, 68, 0.10), 0 2px 6px rgba(15, 38, 68, 0.04);
+  --bayangan-melayang: 0 14px 36px -6px rgba(15, 38, 68, 0.16), 0 3px 10px rgba(15, 38, 68, 0.06);
+  --bayangan-dialog: 0 24px 64px rgba(11, 24, 43, 0.28);
   --tinggi-pita: 0px;
 
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -84,6 +102,13 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
+  background-color: var(--latar);
+  background-image:
+    radial-gradient(58% 44% at 6% 16%, rgba(125, 194, 255, 0.48), transparent 64%),
+    radial-gradient(50% 42% at 94% 28%, rgba(103, 210, 252, 0.42), transparent 62%),
+    radial-gradient(56% 48% at 14% 66%, rgba(165, 206, 254, 0.50), transparent 65%),
+    radial-gradient(52% 44% at 88% 82%, rgba(134, 204, 252, 0.44), transparent 64%);
+  background-attachment: fixed;
 }
 
 [id] {
@@ -215,24 +240,35 @@ p {
 .kartu {
   padding: 26px;
   border-radius: var(--radius-lg);
-  background: var(--permukaan);
-  border: 1px solid var(--garis);
-  box-shadow: var(--bayangan-kartu);
+  background: var(--kaca-kartu);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px) saturate(165%) brightness(1.03);
+  -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.03);
+  box-shadow: var(--kaca-kilau), var(--bayangan-kartu);
 }
 
 .kartu.kartu-biru {
-  background: var(--biru-muda);
-  border-color: #c8dcf6;
+  background: linear-gradient(
+    145deg,
+    rgba(226, 240, 255, 0.76) 0%,
+    rgba(212, 233, 255, 0.56) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.84);
 }
 
 .kartu-kaca {
   min-height: 346px;
   padding: 26px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(235, 246, 255, 0.48) 58%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
+  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
   box-shadow: var(--kaca-kilau), var(--bayangan-melayang);
   display: flex;
   flex-direction: column;
@@ -520,8 +556,8 @@ p {
 
 .kepala.tergulir .nav-bar {
   background: var(--kaca-latar-padat);
-  border-color: var(--garis);
-  box-shadow: var(--kaca-kilau), 0 12px 32px rgba(20, 38, 61, 0.14);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--kaca-kilau), 0 14px 36px rgba(15, 38, 68, 0.16);
 }
 
 .merek {
@@ -752,11 +788,15 @@ p {
 }
 
 .hero-foto {
-  height: 800px;
+  height: 940px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
 }
 
 .header-foto {
-  height: 460px;
+  height: 500px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
 }
 
 .hero-foto img,
@@ -787,12 +827,12 @@ p {
 
 .hero-foto::after {
   background:
-    linear-gradient(to bottom, rgba(7, 20, 34, 0.16) 0%, transparent 34%, var(--latar) 98%),
+    linear-gradient(to bottom, rgba(7, 20, 34, 0.22) 0%, transparent 40%, rgba(7, 20, 34, 0.12) 100%),
     linear-gradient(
       90deg,
       rgba(7, 20, 34, 0.72),
-      rgba(7, 20, 34, 0.56) 40%,
-      rgba(7, 20, 34, 0.12) 68%,
+      rgba(7, 20, 34, 0.54) 40%,
+      rgba(7, 20, 34, 0.14) 68%,
       transparent 85%
     );
 }
@@ -800,9 +840,9 @@ p {
 .header-foto::after {
   background: linear-gradient(
     to bottom,
-    rgba(10, 26, 46, 0.18) 0%,
-    rgba(242, 246, 250, 0.35) 50%,
-    var(--latar) 100%
+    rgba(10, 26, 46, 0.22) 0%,
+    rgba(10, 26, 46, 0.06) 55%,
+    transparent 100%
   );
 }
 
@@ -839,8 +879,21 @@ p {
   align-items: center;
   gap: 9px;
   border-radius: var(--radius-pil);
-  padding: 7px 15px;
-  color: var(--tinta);
+  padding: 7px 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(210, 236, 255, 0.20) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    0 8px 24px rgba(7, 20, 34, 0.22);
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(7, 20, 34, 0.35);
   font-size: 14px;
   font-weight: 600;
 }
@@ -850,8 +903,8 @@ p {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--hijau);
-  box-shadow: 0 0 0 3px rgba(31, 138, 91, 0.22);
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
   flex: none;
 }
 
@@ -871,18 +924,35 @@ p {
 
 .hero-aksi a {
   min-width: 248px;
-  box-shadow: 0 8px 22px rgba(23, 92, 211, 0.35);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 10px 26px rgba(17, 79, 184, 0.42);
 }
 
 .hero-aksi button.kaca {
-  min-width: 152px;
-  color: var(--tinta);
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  min-width: 156px;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(7, 20, 34, 0.32);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(210, 236, 255, 0.22) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+    0 10px 26px rgba(7, 20, 34, 0.24);
 }
 
 .hero-aksi button.kaca:hover {
-  background: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(220, 240, 255, 0.32) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.78);
 }
 
 .slider {
@@ -1083,8 +1153,9 @@ p {
   gap: 4px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: var(--biru-muda);
-  border: 1px solid #d7e6fb;
+  background: rgba(234, 243, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .stat strong {
@@ -1149,8 +1220,9 @@ p {
   min-height: 68px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  background: var(--biru-muda);
-  border: 1px solid #dbe8fa;
+  background: rgba(234, 243, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.35;
@@ -1409,8 +1481,9 @@ p {
   align-items: center;
   padding: 5px 12px;
   border-radius: var(--radius-pil);
-  background: var(--latar);
-  border: 1px solid var(--garis);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   color: var(--tinta);
   font-size: 14px;
   font-weight: 500;
@@ -1505,6 +1578,9 @@ input:focus {
   border-radius: var(--radius-lg);
   background: var(--kaca-tajuk);
   border: 1px solid var(--kaca-garis);
+  backdrop-filter: var(--kaca-blur);
+  -webkit-backdrop-filter: var(--kaca-blur);
+  box-shadow: var(--kaca-kilau), var(--bayangan-melayang);
 }
 
 .tajuk h1 {
@@ -2070,7 +2146,10 @@ a.kartu-daftar:focus-visible {
    9. FOOTER & DIALOG MODAL (ACRYLIC)
    ========================================================================== */
 .footer {
-  background: #0f243c;
+  background-color: #0d2138;
+  background-image:
+    radial-gradient(45% 80% at 10% 0%, rgba(37, 99, 235, 0.24), transparent 70%),
+    radial-gradient(40% 70% at 92% 100%, rgba(14, 165, 233, 0.18), transparent 70%);
   color: #ffffff;
   padding: 56px 0 24px;
 }
@@ -2138,13 +2217,17 @@ a.kartu-daftar:focus-visible {
   width: 48px;
   height: 48px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: background-color 150ms ease, transform 150ms ease;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: background-color 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
 
 .sosial a:hover {
-  background: rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.42);
   transform: translateY(-2px);
 }
 
@@ -2472,6 +2555,9 @@ dialog::backdrop {
   :root {
     --tepi: 16px;
   }
+  body {
+    background-attachment: scroll;
+  }
   .merek img {
     width: 40px;
     height: 40px;
@@ -2588,6 +2674,7 @@ dialog::backdrop {
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
   .kaca,
+  .kartu,
   .kartu-kaca,
   .tajuk,
   dialog,
@@ -2597,6 +2684,8 @@ dialog::backdrop {
     -webkit-backdrop-filter: none !important;
     background: var(--permukaan) !important;
     border-color: var(--garis-kuat) !important;
+    color: var(--tinta) !important;
+    text-shadow: none !important;
   }
 }
 
