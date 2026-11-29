@@ -1,0 +1,17 @@
+{
+  "name": "Prototipe Portal Kota Palu",
+  "short_name": "Kota Palu",
+  "description": "Prototipe akademik redesign portal pelayanan dan informasi publik Pemerintah Kota Palu.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8f1fb",
+  "theme_color": "#114fb8",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "55x55",
+      "type": "image/png"
+    }
+  ]
+}

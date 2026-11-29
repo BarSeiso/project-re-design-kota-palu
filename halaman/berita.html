@@ -3,6 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Publikasi resmi berita terbaru seputar kebijakan, ekonomi, dan pembangunan Pemerintah Kota Palu."
+    />
+    <link
+      rel="canonical"
+      href="https://barseiso.github.io/project-re-design-kota-palu/halaman/berita.html"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Pemerintah Kota Palu" />
+    <meta
+      property="og:title"
+      content="Berita / Daftar artikel | Pemerintah Kota Palu"
+    />
+    <meta
+      property="og:description"
+      content="Publikasi resmi berita terbaru seputar kebijakan, ekonomi, dan pembangunan Pemerintah Kota Palu."
+    />
+    <meta
+      property="og:url"
+      content="https://barseiso.github.io/project-re-design-kota-palu/halaman/berita.html"
+    />
+    <meta
+      property="og:image"
+      content="https://barseiso.github.io/project-re-design-kota-palu/assets/teluk-palu.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Berita / Daftar artikel | Pemerintah Kota Palu</title>
     <link rel="icon" type="image/png" href="../assets/logo.png" />
     <link rel="stylesheet" href="../styles.css" />
@@ -11,11 +40,139 @@
   </head>
   <body data-root=".." data-menu="berita">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
-    <header class="kepala" id="kepala"></header>
+    <!-- SHELL:ATAS -->
+    <div class="pita-darurat" id="pita-darurat">
+      <div class="wadah pita-isi">
+        <button type="button" class="pita-tombol" data-dialog="darurat">
+          <span class="label-darurat"
+            ><span class="titik-sinyal" aria-hidden="true"></span
+            ><span data-label-pita>DARURAT</span></span
+          >
+          <span class="pita-teks" data-teks-pita
+            >Informasi bantuan darurat · periksa status kanal resmi Kota
+            Palu</span
+          >
+        </button>
+        <button
+          type="button"
+          class="pita-tutup"
+          aria-label="Tutup sementara pita darurat"
+          title="Tutup sementara"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+    <header class="kepala" id="kepala">
+      <nav class="navigasi wadah" aria-label="Navigasi utama">
+        <div class="nav-bar kaca">
+          <a class="merek" href="../index.html"
+            ><img
+              src="../assets/logo.png"
+              alt="Lambang Kota Palu"
+              width="48"
+              height="48"
+            /><span
+              ><small>PEMERINTAH</small><strong>Kota Palu</strong></span
+            ></a
+          >
+          <div class="nav-menu" id="nav-panel">
+            <a class="nav-link" href="../index.html">Beranda</a>
+            <div class="nav-item" data-dropdown>
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="menu-profil"
+              >
+                <span>Profil</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown" id="menu-profil">
+                <div>
+                  <a href="../halaman/profil.html">Profil Kota Palu</a
+                  ><a href="../halaman/wilayah.html">Wilayah administrasi</a>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="../halaman/layanan.html">Layanan</a>
+            <div class="nav-item" data-dropdown>
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="menu-informasi"
+              >
+                <span>Informasi</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown" id="menu-informasi">
+                <div>
+                  <a href="../halaman/pengumuman.html">Pengumuman & Edaran</a
+                  ><a href="../halaman/agenda.html">Agenda Kota</a
+                  ><a href="../halaman/dokumen.html">Transparansi & Dokumen</a>
+                </div>
+              </div>
+            </div>
+            <a
+              class="nav-link aktif"
+              aria-current="page"
+              href="../halaman/berita.html"
+              >Berita</a
+            >
+          </div>
+          <div class="nav-aksi">
+            <button type="button" class="nav-cari" data-cari="semua">
+              <img
+                src="../assets/pencarian.svg"
+                alt=""
+                width="18"
+                height="18"
+              />
+              <span class="teks-cari">Cari layanan &amp; informasi</span>
+              <kbd class="kbd-cari" aria-hidden="true">Ctrl K</kbd>
+            </button>
+            <button
+              type="button"
+              class="tombol-menu"
+              aria-expanded="false"
+              aria-controls="nav-panel"
+              aria-label="Buka menu navigasi"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path class="garis-buka" d="M4 7h16M4 12h16M4 17h16" />
+                <path class="garis-tutup" d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- /SHELL:ATAS -->
 
     <main class="halaman" id="utama">
       <div class="header-foto" aria-hidden="true">
-        <img src="../assets/teluk-palu.jpg" alt="" />
+        <img
+          src="../assets/teluk-palu.webp"
+          srcset="
+            ../assets/teluk-palu-640.webp  640w,
+            ../assets/teluk-palu-760.webp  760w,
+            ../assets/teluk-palu.webp     1280w
+          "
+          sizes="100vw"
+          width="1280"
+          height="960"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
       <div class="wadah">
         <header class="tajuk kaca">
@@ -38,6 +195,8 @@
                   class="ikon-cari-form"
                   src="../assets/pencarian.svg"
                   alt=""
+                  width="20"
+                  height="20"
                 />
                 <input
                   aria-label="Kata kunci berita"
@@ -46,7 +205,7 @@
                 />
                 <button class="tombol utama" type="submit">Cari</button>
               </form>
-              <div class="daftar-pil" aria-label="Kategori berita">
+              <div class="daftar-pil" role="group" aria-label="Kategori berita">
                 <button
                   class="pil"
                   type="button"
@@ -95,9 +254,18 @@
                   >
                     <div class="bingkai-berita">
                       <img
-                        src="../assets/berita-sampah.jpg"
+                        src="../assets/berita-sampah-480.webp"
+                        srcset="
+                          ../assets/berita-sampah-480.webp 480w,
+                          ../assets/berita-sampah-760.webp 760w,
+                          ../assets/berita-sampah.webp     960w
+                        "
+                        sizes="(max-width: 720px) 100vw, 420px"
+                        width="960"
+                        height="720"
+                        decoding="async"
                         alt="Penyerahan dukungan program pengelolaan sampah Kota Palu"
-                        loading="lazy"
+                        fetchpriority="high"
                       />
                     </div>
                     <p class="kategori-kecil">Wali Kota</p>
@@ -115,7 +283,16 @@
                   >
                     <div class="bingkai-berita">
                       <img
-                        src="../assets/berita-harga.jpg"
+                        src="../assets/berita-harga-480.webp"
+                        srcset="
+                          ../assets/berita-harga-480.webp 480w,
+                          ../assets/berita-harga-760.webp 760w,
+                          ../assets/berita-harga.webp     960w
+                        "
+                        sizes="(max-width: 720px) 100vw, 420px"
+                        width="960"
+                        height="637"
+                        decoding="async"
                         alt="Rapat koordinasi pengendalian inflasi dan stabilitas harga bahan pokok"
                         loading="lazy"
                       />
@@ -135,7 +312,16 @@
                   >
                     <div class="bingkai-berita">
                       <img
-                        src="../assets/berita-tomat.jpg"
+                        src="../assets/berita-tomat-480.webp"
+                        srcset="
+                          ../assets/berita-tomat-480.webp 480w,
+                          ../assets/berita-tomat-760.webp 760w,
+                          ../assets/berita-tomat.webp     960w
+                        "
+                        sizes="(max-width: 720px) 100vw, 420px"
+                        width="960"
+                        height="540"
+                        decoding="async"
                         alt="Kegiatan panen tomat pertanian perkotaan di Kelurahan Kawatuna"
                         loading="lazy"
                       />
@@ -156,10 +342,24 @@
                 </p>
               </div>
 
-              <aside class="kartu kartu-biru info-warga">
+              <aside class="kartu kartu-biru info-warga tumpuk-rapat">
                 <h2>Informasi untuk warga</h2>
                 <p>Temukan pengumuman resmi dan jadwal kegiatan Kota Palu.</p>
-                <a class="baca" href="pengumuman.html">Lihat pengumuman →</a>
+                <a class="baris-ringkas" href="pengumuman-udara.html">
+                  <span class="tanggal">16 OKT</span>
+                  <span>Imbauan kualitas udara Palu</span>
+                </a>
+                <a class="baris-ringkas" href="pengumuman-pppk.html">
+                  <span class="tanggal">03 JUL</span>
+                  <span>Hasil seleksi PPPK Tahap II</span>
+                </a>
+                <a class="baris-ringkas" href="agenda.html">
+                  <span class="tanggal">AGENDA</span>
+                  <span>Jadwal kegiatan Kota Palu</span>
+                </a>
+                <a class="baca" href="pengumuman.html"
+                  >Lihat semua pengumuman →</a
+                >
               </aside>
             </div>
           </section>
@@ -167,6 +367,139 @@
       </div>
     </main>
 
-    <footer class="footer" id="footer"></footer>
+    <!-- SHELL:BAWAH -->
+    <footer class="footer" id="footer">
+      <div class="wadah">
+        <div class="empat">
+          <section>
+            <a class="merek" href="../index.html"
+              ><img
+                src="../assets/logo.png"
+                alt="Lambang Kota Palu"
+                width="48"
+                height="48"
+              /><span
+                ><small>PEMERINTAH</small><strong>Kota Palu</strong></span
+              ></a
+            >
+            <p>Portal pelayanan dan informasi publik Pemerintah Kota Palu.</p>
+            <p>
+              Jl. Balai Kota Timur No. 1, Tanamodindi, Kec. Mantikulore, Kota
+              Palu, Sulawesi Tengah
+            </p>
+            <a href="../halaman/profil.html">Profil Kota Palu</a>
+            <a
+              href="https://palukota.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Kanal resmi · palukota.go.id <span aria-hidden="true">↗</span></a
+            >
+          </section>
+          <section>
+            <h2>Layanan digital</h2>
+            <nav aria-label="Layanan digital">
+              <a href="../halaman/kependudukan.html">Dokumen kependudukan</a>
+              <a href="../halaman/layanan-perizinan.html">Perizinan usaha</a>
+              <a
+                href="https://palukota.go.id/layanan-ppid/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Informasi publik / PPID <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://jdih.palukota.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Produk hukum / JDIH <span aria-hidden="true">↗</span></a
+              >
+              <a href="../halaman/pengaduan.html">Lapor masalah di Palu</a>
+            </nav>
+          </section>
+          <section>
+            <h2>Portal terintegrasi</h2>
+            <nav aria-label="Portal terintegrasi">
+              <a
+                href="https://indonesia.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pemerintah Indonesia <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://sultengprov.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Provinsi Sulawesi Tengah <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://www.lapor.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SP4N-LAPOR! <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://palukota.bps.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >BPS Kota Palu <span aria-hidden="true">↗</span></a
+              >
+            </nav>
+          </section>
+          <section>
+            <h2>Terhubung dengan kami</h2>
+            <p>
+              Ikuti informasi dan kegiatan Kota Palu melalui media sosial resmi.
+            </p>
+            <div class="sosial">
+              <a
+                href="https://www.instagram.com/palu.kota/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                ><img
+                  src="../assets/instagram.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+              /></a>
+              <a
+                href="https://www.facebook.com/PaluMantap"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                ><img
+                  src="../assets/facebook.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+              /></a>
+              <a
+                href="https://www.youtube.com/@DISKOMINFOSANTIKKOTAPALU"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                ><img src="../assets/youtube.svg" alt="" width="20" height="20"
+              /></a>
+              <a
+                href="https://twitter.com/pemkotpalu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                ><img src="../assets/x.svg" alt="" width="20" height="20"
+              /></a>
+            </div>
+          </section>
+        </div>
+        <div class="footer-akhir">
+          <span
+            >Prototipe redesign akademik (bukan situs resmi). Kanal resmi:
+            palukota.go.id.</span
+          >
+          <button type="button" class="kredit-tombol" data-dialog="kredit">
+            Kredit &amp; lisensi foto <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <!-- /SHELL:BAWAH -->
   </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barseiso.github.io/project-re-design-kota-palu/sitemap.xml

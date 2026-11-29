@@ -1,45 +1,12 @@
-# ==========================================
-# 1. Instruksi & Konfigurasi AI Agent
-# ==========================================
-# Sangat krusial agar tidak ada jejak AI di GitHub
+# Arsip dokumentasi AI, pengujian, dan perkakas pengembangan (lokal saja)
+arsip-ai/
 AGENTS.md
-CLAUDE.md
-*.agent.md
-.agent/
-.agents/
-.claude/
-.codex/
-.gemini/
-.antigravity/
-.cursor/
-.windsurf/
+node_modules/
 
-# ==========================================
-# 2. Laporan Internal & Dokumen Perencanaan
-# ==========================================
-AUDIT-TAHAP-3.md
-RENCANA-GLASSMORPHISM-PAGE-5.md
-
-# ==========================================
-# 3. File Bukti & Video Demo (Ukuran Besar)
-# ==========================================
-bukti-liquid-glass/
-BUKTI-GLASSMORPHISM-PAGE-5.png
-
-# ==========================================
-# 4. Pengaturan Editor / IDE & Sistem Operasi
-# ==========================================
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
+# Sistem operasi & editor
+.DS_Store
 Thumbs.db
 Desktop.ini
-.DS_Store
-
-# ==========================================
-# 5. File Log / Sementara
-# ==========================================
+.vscode/
+.idea/
 *.log

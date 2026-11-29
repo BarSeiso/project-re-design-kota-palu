@@ -5,8 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portal pelayanan publik, pengumuman resmi, informasi wilayah, dan berita Pemerintah Kota Palu."
+      content="Portal pelayanan publik, pengumuman resmi, informasi wilayah 8 kecamatan, dan berita terkini Pemerintah Kota Palu."
     />
+    <link
+      rel="canonical"
+      href="https://barseiso.github.io/project-re-design-kota-palu/"
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Pemerintah Kota Palu" />
+    <meta property="og:title" content="Beranda | Pemerintah Kota Palu" />
+    <meta
+      property="og:description"
+      content="Portal pelayanan publik, pengumuman resmi, informasi wilayah 8 kecamatan, dan berita terkini Pemerintah Kota Palu."
+    />
+    <meta
+      property="og:url"
+      content="https://barseiso.github.io/project-re-design-kota-palu/"
+    />
+    <meta
+      property="og:image"
+      content="https://barseiso.github.io/project-re-design-kota-palu/assets/hero-teluk-palu.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Prototipe Redesign Portal Pemerintah Kota Palu",
+        "url": "https://barseiso.github.io/project-re-design-kota-palu/",
+        "inLanguage": "id-ID",
+        "description": "Prototipe akademik perancangan ulang antarmuka portal pelayanan dan informasi publik Kota Palu.",
+        "about": {
+          "@type": "GovernmentOrganization",
+          "name": "Pemerintah Kota Palu",
+          "url": "https://palukota.go.id/"
+        }
+      }
+    </script>
     <title>Beranda | Pemerintah Kota Palu</title>
     <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="stylesheet" href="styles.css" />
@@ -15,25 +52,160 @@
   </head>
   <body data-root="." data-menu="beranda">
     <a class="lompat" href="#utama">Lewati ke konten utama</a>
-    <header class="kepala" id="kepala"></header>
+    <!-- SHELL:ATAS -->
+    <div class="pita-darurat" id="pita-darurat">
+      <div class="wadah pita-isi">
+        <button type="button" class="pita-tombol" data-dialog="darurat">
+          <span class="label-darurat"
+            ><span class="titik-sinyal" aria-hidden="true"></span
+            ><span data-label-pita>DARURAT</span></span
+          >
+          <span class="pita-teks" data-teks-pita
+            >Informasi bantuan darurat · periksa status kanal resmi Kota
+            Palu</span
+          >
+        </button>
+        <button
+          type="button"
+          class="pita-tutup"
+          aria-label="Tutup sementara pita darurat"
+          title="Tutup sementara"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+    <header class="kepala" id="kepala">
+      <nav class="navigasi wadah" aria-label="Navigasi utama">
+        <div class="nav-bar kaca">
+          <a class="merek" href="./index.html"
+            ><img
+              src="./assets/logo.png"
+              alt="Lambang Kota Palu"
+              width="48"
+              height="48"
+            /><span
+              ><small>PEMERINTAH</small><strong>Kota Palu</strong></span
+            ></a
+          >
+          <div class="nav-menu" id="nav-panel">
+            <a class="nav-link aktif" aria-current="page" href="./index.html"
+              >Beranda</a
+            >
+            <div class="nav-item" data-dropdown>
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="menu-profil"
+              >
+                <span>Profil</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown" id="menu-profil">
+                <div>
+                  <a href="./halaman/profil.html">Profil Kota Palu</a
+                  ><a href="./halaman/wilayah.html">Wilayah administrasi</a>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="./halaman/layanan.html">Layanan</a>
+            <div class="nav-item" data-dropdown>
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="menu-informasi"
+              >
+                <span>Informasi</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown" id="menu-informasi">
+                <div>
+                  <a href="./halaman/pengumuman.html">Pengumuman & Edaran</a
+                  ><a href="./halaman/agenda.html">Agenda Kota</a
+                  ><a href="./halaman/dokumen.html">Transparansi & Dokumen</a>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="./halaman/berita.html">Berita</a>
+          </div>
+          <div class="nav-aksi">
+            <button type="button" class="nav-cari" data-cari="semua">
+              <img src="./assets/pencarian.svg" alt="" width="18" height="18" />
+              <span class="teks-cari">Cari layanan &amp; informasi</span>
+              <kbd class="kbd-cari" aria-hidden="true">Ctrl K</kbd>
+            </button>
+            <button
+              type="button"
+              class="tombol-menu"
+              aria-expanded="false"
+              aria-controls="nav-panel"
+              aria-label="Buka menu navigasi"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path class="garis-buka" d="M4 7h16M4 12h16M4 17h16" />
+                <path class="garis-tutup" d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- /SHELL:ATAS -->
 
     <main class="beranda" id="utama">
       <div class="hero-foto" aria-hidden="true">
         <img
           class="aktif"
-          src="assets/hero-teluk-palu.jpg"
+          src="assets/hero-teluk-palu.webp"
+          srcset="
+            assets/hero-teluk-palu-640.webp   640w,
+            assets/hero-teluk-palu-760.webp   760w,
+            assets/hero-teluk-palu-1280.webp 1280w,
+            assets/hero-teluk-palu.webp      1600w
+          "
+          sizes="100vw"
+          width="1600"
+          height="1200"
           alt=""
           fetchpriority="high"
+          decoding="async"
         />
-        <img src="assets/hero-panorama-palu.jpg" alt="" fetchpriority="low" />
-        <img src="assets/hero-sou-raja.jpg" alt="" fetchpriority="low" />
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E"
+          data-src="assets/hero-panorama-palu.webp"
+          data-srcset="assets/hero-panorama-palu-640.webp 640w, assets/hero-panorama-palu-760.webp 760w, assets/hero-panorama-palu-1280.webp 1280w, assets/hero-panorama-palu.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="1200"
+          alt=""
+          decoding="async"
+        />
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E"
+          data-src="assets/hero-sou-raja.webp"
+          data-srcset="assets/hero-sou-raja-640.webp 640w, assets/hero-sou-raja-760.webp 760w, assets/hero-sou-raja-1280.webp 1280w, assets/hero-sou-raja.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="1068"
+          alt=""
+          decoding="async"
+        />
       </div>
 
       <section class="hero wadah" aria-label="Selamat datang">
         <span class="slogan kaca"
           >Palu Mantap Bergerak • Mandiri, Tangguh, Berkelanjutan</span
         >
-        <h1>Selamat Datang di<br />Pemerintah Kota Palu</h1>
+        <h1>Selamat Datang di Pemerintah Kota Palu</h1>
         <p>Urus dokumen, cek pengumuman, dan akses layanan resmi Kota Palu.</p>
         <div class="hero-aksi">
           <a class="tautan-tombol utama" href="#layanan-utama"
@@ -43,12 +215,17 @@
             Info Darurat
           </button>
         </div>
-        <div class="slider kaca" aria-label="Pilihan foto Kota Palu">
+        <div
+          class="slider kaca"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Pilihan foto Kota Palu"
+        >
           <span class="slider-nama">
-            <img src="assets/pin-lokasi.svg" alt="" />
+            <img src="assets/pin-lokasi.svg" alt="" width="12" height="19" />
             <span data-nama-foto>Teluk Palu</span>
           </span>
-          <div class="slider-titik">
+          <div class="slider-titik" role="group" aria-label="Pilih foto latar">
             <button
               type="button"
               data-foto="0"
@@ -74,6 +251,16 @@
               <span></span>
             </button>
           </div>
+          <button
+            type="button"
+            class="slider-jeda"
+            data-jeda-slider
+            aria-pressed="false"
+            aria-label="Jeda pergantian foto"
+            title="Jeda pergantian foto"
+          >
+            <span aria-hidden="true">❚❚</span>
+          </button>
         </div>
       </section>
 
@@ -82,29 +269,40 @@
           <section class="kartu-kaca">
             <div class="judul-ikon">
               <span class="ikon"
-                ><img src="assets/layanan-publik.svg" alt=""
+                ><img
+                  src="assets/layanan-publik.svg"
+                  alt=""
+                  width="40"
+                  height="40"
               /></span>
               <h2>Layanan Publik</h2>
             </div>
             <p>Pilih layanan yang Anda butuhkan.</p>
             <div class="dua ubin">
               <a class="tautan-tombol" href="halaman/kependudukan.html">
-                <img src="assets/kependudukan.svg" alt="" />
+                <img
+                  src="assets/kependudukan.svg"
+                  alt=""
+                  width="28"
+                  height="28"
+                />
                 <span>KTP, KK &amp; Akta</span>
               </a>
               <a class="tautan-tombol" href="halaman/layanan-perizinan.html">
-                <img src="assets/perizinan.svg" alt="" />
+                <img src="assets/perizinan.svg" alt="" width="28" height="28" />
                 <span>Perizinan usaha</span>
               </a>
               <a
                 class="tautan-tombol"
                 href="https://palukota.go.id/pemkot-palu-serahkan-sppt-pbb-p2-2026-dorong-kepatuhan-pajak-untuk-pembangunan-kota/"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <img src="assets/pajak.svg" alt="" />
-                <span>Info SPPT PBB-P2 ↗</span>
+                <img src="assets/pajak.svg" alt="" width="28" height="28" />
+                <span>Info SPPT PBB-P2 <span aria-hidden="true">↗</span></span>
               </a>
               <a class="tautan-tombol" href="halaman/pengaduan.html">
-                <img src="assets/pengaduan.svg" alt="" />
+                <img src="assets/pengaduan.svg" alt="" width="28" height="28" />
                 <span>Lapor masalah</span>
               </a>
             </div>
@@ -116,7 +314,7 @@
           <section class="kartu-kaca">
             <div class="judul-ikon">
               <span class="ikon"
-                ><img src="assets/pengumuman.svg" alt=""
+                ><img src="assets/pengumuman.svg" alt="" width="40" height="40"
               /></span>
               <h2>Pengumuman &amp; Edaran</h2>
             </div>
@@ -141,31 +339,27 @@
           <section class="kartu-kaca">
             <div class="judul-ikon">
               <span class="ikon"
-                ><img src="assets/palu-angka.svg" alt=""
+                ><img src="assets/palu-angka.svg" alt="" width="40" height="40"
               /></span>
               <h2>Palu dalam Angka</h2>
             </div>
             <p>Mengenal cakupan wilayah dan potensi kota.</p>
             <div class="dua">
-              <div class="stat">
-                <strong>8</strong><span>Kecamatan</span>
-              </div>
-              <div class="stat">
-                <strong>46</strong><span>Kelurahan</span>
-              </div>
+              <div class="stat"><strong>8</strong><span>Kecamatan</span></div>
+              <div class="stat"><strong>46</strong><span>Kelurahan</span></div>
             </div>
             <p>
               <a
                 class="baca"
                 href="https://palukota.bps.go.id/id/publication/2026/02/27/e522637decc8187569900568/palu-municipality-in-figures-2026.html"
+                target="_blank"
+                rel="noopener noreferrer"
                 >Sumber BPS · Kota Palu Dalam Angka ↗</a
               >
             </p>
             <a class="baca" href="halaman/wilayah.html">Wilayah Palu →</a>
           </section>
         </div>
-
-        <img class="aksen-teluk" src="assets/aksen-teluk.svg" alt="" />
 
         <div class="isi-beranda">
           <div class="dua bagian-beranda pembangunan-agenda">
@@ -176,39 +370,59 @@
               </div>
               <div class="tiga ubin">
                 <span class="ubin-label"
-                  ><img src="assets/ekonomi.svg" alt="" /><span
-                    >Ekonomi &amp; investasi</span
-                  ></span
+                  ><img
+                    src="assets/ekonomi.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Ekonomi &amp; investasi</span></span
                 >
                 <span class="ubin-label"
-                  ><img src="assets/sosial.svg" alt="" /><span
-                    >Sosial kependudukan</span
-                  ></span
+                  ><img
+                    src="assets/sosial.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Sosial kependudukan</span></span
                 >
                 <span class="ubin-label"
-                  ><img src="assets/infrastruktur.svg" alt="" /><span
-                    >Infrastruktur</span
-                  ></span
+                  ><img
+                    src="assets/infrastruktur.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Infrastruktur</span></span
                 >
                 <span class="ubin-label"
-                  ><img src="assets/birokrasi.svg" alt="" /><span
-                    >Birokrasi &amp; keuangan</span
-                  ></span
+                  ><img
+                    src="assets/birokrasi.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Birokrasi &amp; keuangan</span></span
                 >
                 <span class="ubin-label"
-                  ><img src="assets/pelayanan-dasar.svg" alt="" /><span
-                    >Pelayanan dasar</span
-                  ></span
+                  ><img
+                    src="assets/pelayanan-dasar.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Pelayanan dasar</span></span
                 >
                 <span class="ubin-label"
-                  ><img src="assets/lingkungan.svg" alt="" /><span
-                    >Lingkungan hidup</span
-                  ></span
+                  ><img
+                    src="assets/lingkungan.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                  /><span>Lingkungan hidup</span></span
                 >
               </div>
               <a
                 class="baca"
                 href="https://jdih.palukota.go.id/detail_peraturan/2332"
+                target="_blank"
+                rel="noopener noreferrer"
                 >Acuan program: RPJMD Kota Palu 2025–2029 ↗</a
               >
             </section>
@@ -251,7 +465,11 @@
             <div class="empat">
               <article class="kartu">
                 <span class="ikon"
-                  ><img src="assets/portal-dukcapil.svg" alt=""
+                  ><img
+                    src="assets/portal-dukcapil.svg"
+                    alt=""
+                    width="40"
+                    height="40"
                 /></span>
                 <h3>Dukcapil Kota Palu</h3>
                 <p>Standar layanan KTP, KK, akta, dan KIA.</p>
@@ -261,31 +479,55 @@
               </article>
               <article class="kartu">
                 <span class="ikon"
-                  ><img src="assets/portal-esiga.svg" alt=""
+                  ><img
+                    src="assets/portal-esiga.svg"
+                    alt=""
+                    width="40"
+                    height="40"
                 /></span>
                 <h3>e-SIGA</h3>
                 <p>Kanal pengajuan izin tertentu di Kota Palu.</p>
-                <a class="baca" href="https://dpmptsp.palukota.go.id/"
+                <a
+                  class="baca"
+                  href="https://dpmptsp.palukota.go.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Bantuan DPMPTSP ↗</a
                 >
               </article>
               <article class="kartu">
                 <span class="ikon"
-                  ><img src="assets/portal-jdih.svg" alt=""
+                  ><img
+                    src="assets/portal-jdih.svg"
+                    alt=""
+                    width="40"
+                    height="40"
                 /></span>
                 <h3>JDIH Kota Palu</h3>
                 <p>Kanal peraturan dan dokumen hukum daerah.</p>
-                <a class="baca" href="https://jdih.palukota.go.id/"
+                <a
+                  class="baca"
+                  href="https://jdih.palukota.go.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Buka JDIH Kota Palu ↗</a
                 >
               </article>
               <article class="kartu">
                 <span class="ikon"
-                  ><img src="assets/portal-lapor.svg" alt=""
+                  ><img
+                    src="assets/portal-lapor.svg"
+                    alt=""
+                    width="40"
+                    height="40"
                 /></span>
                 <h3>SP4N-LAPOR!</h3>
                 <p>Kanal nasional untuk aspirasi dan aduan layanan publik.</p>
-                <a class="baca" href="https://www.lapor.go.id/"
+                <a
+                  class="baca"
+                  href="https://www.lapor.go.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Buka SP4N-LAPOR! ↗</a
                 >
               </article>
@@ -298,7 +540,7 @@
                 <p class="kategori-kecil">Kabar terkini</p>
                 <h2>Berita Kota Palu</h2>
               </div>
-              <div class="daftar-pil" aria-label="Kategori berita">
+              <div class="daftar-pil" role="group" aria-label="Kategori berita">
                 <button
                   class="pil"
                   type="button"
@@ -340,7 +582,16 @@
               >
                 <div class="bingkai-berita">
                   <img
-                    src="assets/berita-sampah.jpg"
+                    src="assets/berita-sampah-480.webp"
+                    srcset="
+                      assets/berita-sampah-480.webp 480w,
+                      assets/berita-sampah-760.webp 760w,
+                      assets/berita-sampah.webp     960w
+                    "
+                    sizes="(max-width: 720px) 100vw, 420px"
+                    width="960"
+                    height="720"
+                    decoding="async"
                     alt="Penyerahan dukungan program pengelolaan sampah Kota Palu"
                     loading="lazy"
                   />
@@ -361,7 +612,16 @@
               >
                 <div class="bingkai-berita">
                   <img
-                    src="assets/berita-harga.jpg"
+                    src="assets/berita-harga-480.webp"
+                    srcset="
+                      assets/berita-harga-480.webp 480w,
+                      assets/berita-harga-760.webp 760w,
+                      assets/berita-harga.webp     960w
+                    "
+                    sizes="(max-width: 720px) 100vw, 420px"
+                    width="960"
+                    height="637"
+                    decoding="async"
                     alt="Rapat koordinasi pengendalian inflasi dan stabilitas harga bahan pokok"
                     loading="lazy"
                   />
@@ -382,7 +642,16 @@
               >
                 <div class="bingkai-berita">
                   <img
-                    src="assets/berita-tomat.jpg"
+                    src="assets/berita-tomat-480.webp"
+                    srcset="
+                      assets/berita-tomat-480.webp 480w,
+                      assets/berita-tomat-760.webp 760w,
+                      assets/berita-tomat.webp     960w
+                    "
+                    sizes="(max-width: 720px) 100vw, 420px"
+                    width="960"
+                    height="540"
+                    decoding="async"
                     alt="Kegiatan panen tomat pertanian perkotaan di Kelurahan Kawatuna"
                     loading="lazy"
                   />
@@ -412,7 +681,11 @@
                 km²), dan daftar kelurahan resmi pada setiap kecamatan.
               </p>
             </div>
-            <div class="pil-wilayah" aria-label="Pilihan kecamatan">
+            <div
+              class="pil-wilayah"
+              role="group"
+              aria-label="Pilihan kecamatan"
+            >
               <button
                 class="pil aktif"
                 type="button"
@@ -482,12 +755,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="0">
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan
-                  Mantikulore
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Mantikulore
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -531,6 +810,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -539,12 +820,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="1" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu
-                  Barat
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Palu Barat
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -585,6 +872,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -593,12 +882,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="2" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu
-                  Selatan
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Palu Selatan
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -638,6 +933,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -646,12 +943,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="3" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu
-                  Timur
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Palu Timur
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -691,6 +994,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -699,12 +1004,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="4" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Palu
-                  Utara
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Palu Utara
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -744,6 +1055,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -752,11 +1065,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="5" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Tatanga
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Tatanga
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -797,6 +1117,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -805,11 +1127,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="6" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Tawaeli
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Tawaeli
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -849,6 +1178,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -857,11 +1188,18 @@
             <article class="kartu rincian-wilayah" data-wilayah="7" hidden>
               <div class="kepala-bagian">
                 <h3 class="judul-wilayah">
-                  <img src="assets/pin-wilayah.svg" alt="" />Kecamatan Ulujadi
+                  <img
+                    src="assets/pin-wilayah.svg"
+                    alt=""
+                    width="14"
+                    height="17"
+                  />Kecamatan Ulujadi
                 </h3>
                 <a
                   class="baca"
                   href="https://palukota.bps.go.id/id/statistics-table/2/ODgjMg%3D%3D/luas-wilayah-menurut-kecamatan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Tabel Luas · BPS 2025 ↗</a
                 >
               </div>
@@ -902,6 +1240,8 @@
                 <a
                   class="baca"
                   href="https://palukota.go.id/wp-content/uploads/2025/11/051125-BUKU-LPPD-KOTA-PALU-2024_BARUUU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Sumber kelurahan · LPPD 2024 ↗</a
                 >
               </div>
@@ -912,7 +1252,11 @@
             <section class="kartu">
               <div class="judul-ikon">
                 <span class="ikon"
-                  ><img src="assets/transparansi.svg" alt=""
+                  ><img
+                    src="assets/transparansi.svg"
+                    alt=""
+                    width="28"
+                    height="28"
                 /></span>
                 <div>
                   <h2>Transparansi Anggaran Daerah</h2>
@@ -926,6 +1270,8 @@
                   <a
                     class="baca"
                     href="https://jdih.palukota.go.id/detail_peraturan/2298"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Buka dokumen ↗</a
                   >
                 </div>
@@ -935,6 +1281,8 @@
                   <a
                     class="baca"
                     href="https://palukota.go.id/wp-content/uploads/2025/11/LKPD-AUDITED-baruuuu2024.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Buka dokumen ↗</a
                   >
                 </div>
@@ -947,18 +1295,25 @@
             <section class="kartu survey-card" id="penilaian">
               <div class="judul-ikon">
                 <span class="ikon"
-                  ><img src="assets/penilaian.svg" alt=""
+                  ><img
+                    src="assets/penilaian.svg"
+                    alt=""
+                    width="28"
+                    height="28"
                 /></span>
                 <div>
-                  <h2>Penilaian Portal Resmi</h2>
-                  <p>Simulasi penilaian kepuasan pengunjung</p>
+                  <h2>Penilaian Pengalaman Portal</h2>
+                  <p>
+                    Simulasi penilaian pengunjung · tersimpan lokal di perangkat
+                    Anda
+                  </p>
                 </div>
               </div>
               <p>
                 Bagaimana pengalaman Anda mengakses informasi dan layanan Kota
                 Palu?
               </p>
-              <div class="rating" aria-label="Penilaian bintang">
+              <div class="rating" role="group" aria-label="Penilaian bintang">
                 <button
                   type="button"
                   data-bintang="1"
@@ -1023,6 +1378,135 @@
       </div>
     </main>
 
-    <footer class="footer" id="footer"></footer>
+    <!-- SHELL:BAWAH -->
+    <footer class="footer" id="footer">
+      <div class="wadah">
+        <div class="empat">
+          <section>
+            <a class="merek" href="./index.html"
+              ><img
+                src="./assets/logo.png"
+                alt="Lambang Kota Palu"
+                width="48"
+                height="48"
+              /><span
+                ><small>PEMERINTAH</small><strong>Kota Palu</strong></span
+              ></a
+            >
+            <p>Portal pelayanan dan informasi publik Pemerintah Kota Palu.</p>
+            <p>
+              Jl. Balai Kota Timur No. 1, Tanamodindi, Kec. Mantikulore, Kota
+              Palu, Sulawesi Tengah
+            </p>
+            <a href="./halaman/profil.html">Profil Kota Palu</a>
+            <a
+              href="https://palukota.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Kanal resmi · palukota.go.id <span aria-hidden="true">↗</span></a
+            >
+          </section>
+          <section>
+            <h2>Layanan digital</h2>
+            <nav aria-label="Layanan digital">
+              <a href="./halaman/kependudukan.html">Dokumen kependudukan</a>
+              <a href="./halaman/layanan-perizinan.html">Perizinan usaha</a>
+              <a
+                href="https://palukota.go.id/layanan-ppid/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Informasi publik / PPID <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://jdih.palukota.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Produk hukum / JDIH <span aria-hidden="true">↗</span></a
+              >
+              <a href="./halaman/pengaduan.html">Lapor masalah di Palu</a>
+            </nav>
+          </section>
+          <section>
+            <h2>Portal terintegrasi</h2>
+            <nav aria-label="Portal terintegrasi">
+              <a
+                href="https://indonesia.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pemerintah Indonesia <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://sultengprov.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Provinsi Sulawesi Tengah <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://www.lapor.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SP4N-LAPOR! <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://palukota.bps.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >BPS Kota Palu <span aria-hidden="true">↗</span></a
+              >
+            </nav>
+          </section>
+          <section>
+            <h2>Terhubung dengan kami</h2>
+            <p>
+              Ikuti informasi dan kegiatan Kota Palu melalui media sosial resmi.
+            </p>
+            <div class="sosial">
+              <a
+                href="https://www.instagram.com/palu.kota/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                ><img
+                  src="./assets/instagram.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+              /></a>
+              <a
+                href="https://www.facebook.com/PaluMantap"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                ><img src="./assets/facebook.svg" alt="" width="20" height="20"
+              /></a>
+              <a
+                href="https://www.youtube.com/@DISKOMINFOSANTIKKOTAPALU"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                ><img src="./assets/youtube.svg" alt="" width="20" height="20"
+              /></a>
+              <a
+                href="https://twitter.com/pemkotpalu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                ><img src="./assets/x.svg" alt="" width="20" height="20"
+              /></a>
+            </div>
+          </section>
+        </div>
+        <div class="footer-akhir">
+          <span
+            >Prototipe redesign akademik (bukan situs resmi). Kanal resmi:
+            palukota.go.id.</span
+          >
+          <button type="button" class="kredit-tombol" data-dialog="kredit">
+            Kredit &amp; lisensi foto <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <!-- /SHELL:BAWAH -->
   </body>
 </html>

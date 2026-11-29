@@ -1,167 +1,70 @@
 // ==========================================================================
-// 1. KONFIGURASI DASAR & PEMBUAT KOMPONEN HEADER / FOOTER
+// 1. KONFIGURASI DASAR & HIDRASI SHELL STATIS (SINGLE SOURCE: sync-shell.mjs)
 // ==========================================================================
 const durasiSlider = 10000;
 const fotoHero = ["Teluk Palu", "Panorama Kota Palu", "Sou Raja"];
 
-const awalan = document.body.dataset.root || ".";
-const aktif = document.body.dataset.menu || "beranda";
+const awalan = document.body.dataset.root ?? ".";
 const halaman = (nama) => awalan + "/halaman/" + nama + ".html";
 const aset = (nama) => awalan + "/assets/" + nama;
-const beranda = awalan + "/index.html";
 
-function ikon(nama) {
-  return '<img src="' + aset(nama + ".svg") + '" alt="">';
-}
-
-const merek =
-  '<a class="merek" href="' +
-  beranda +
-  '"><img src="' +
-  aset("logo.png") +
-  '" alt="Lambang Kota Palu"><span><small>PEMERINTAH</small><strong>Kota Palu</strong></span></a>';
-
-function tautanMenu(nama, url, menu) {
-  const sekarang = aktif === menu;
+function ikon(nama, ukuran = 18) {
   return (
-    '<a class="nav-link' +
-    (sekarang ? ' aktif" aria-current="page' : "") +
-    '" href="' +
-    url +
-    '">' +
-    nama +
-    "</a>"
+    '<img src="' +
+    aset(nama + ".svg") +
+    '" alt="" width="' +
+    ukuran +
+    '" height="' +
+    ukuran +
+    '">'
   );
 }
 
-function dropdown(nama, kunci, daftar) {
-  const tautan = daftar
-    .map(([label, slug]) => '<a href="' + halaman(slug) + '">' + label + "</a>")
-    .join("");
-  return (
-    '<div class="nav-item" data-dropdown>' +
-    '<button type="button" class="nav-link' +
-    (aktif === kunci ? " aktif" : "") +
-    '" aria-expanded="false" aria-controls="menu-' +
-    kunci +
-    '"><span>' +
-    nama +
-    '</span><span aria-hidden="true">▾</span></button>' +
-    '<div class="dropdown" id="menu-' +
-    kunci +
-    '"><div>' +
-    tautan +
-    "</div></div></div>"
-  );
-}
-
-// Pasang Pita Siaran Darurat (di semua halaman) dan Sticky Glass Navbar
+// Hydrate Pita Siaran Darurat & Sticky Glass Navbar dari markup statis HTML
+const modeDemoSiaran =
+  new URLSearchParams(window.location.search).get("demo") === "siaran";
 const kepala = document.querySelector("#kepala");
-const pitaDarurat = document.createElement("div");
-pitaDarurat.className = "pita-darurat";
-pitaDarurat.innerHTML =
-  '<div class="wadah pita-isi">' +
-  '<button type="button" class="pita-tombol" data-dialog="darurat">' +
-  '<span class="label-darurat"><span class="titik-sinyal" aria-hidden="true"></span><span data-label-pita>DARURAT</span></span>' +
-  '<span class="pita-teks" data-teks-pita>Informasi bantuan darurat · periksa status kanal resmi Kota Palu</span>' +
-  "</button>" +
-  '<button type="button" class="pita-tutup" aria-label="Tutup sementara pita darurat" title="Tutup sementara">✕</button>' +
-  "</div>";
-kepala.before(pitaDarurat);
+const pitaDarurat = document.querySelector(".pita-darurat");
 
 function sinkronTinggiPita() {
-  const tinggi = pitaDarurat.hidden ? 0 : pitaDarurat.offsetHeight;
+  const pitaSticky =
+    pitaDarurat &&
+    !pitaDarurat.hidden &&
+    getComputedStyle(pitaDarurat).position === "sticky";
+  const tinggi = pitaSticky ? pitaDarurat.offsetHeight : 0;
   document.documentElement.style.setProperty("--tinggi-pita", tinggi + "px");
 }
-new ResizeObserver(sinkronTinggiPita).observe(pitaDarurat);
 
-kepala.innerHTML =
-  '<nav class="navigasi wadah" aria-label="Navigasi utama">' +
-  '<div class="nav-bar kaca">' +
-  merek +
-  '<div class="nav-menu" id="nav-panel">' +
-  tautanMenu("Beranda", beranda, "beranda") +
-  dropdown("Profil", "profil", [
-    ["Profil Kota Palu", "profil"],
-    ["Wilayah administrasi", "wilayah"],
-  ]) +
-  tautanMenu("Layanan", halaman("layanan"), "layanan") +
-  dropdown("Informasi", "informasi", [
-    ["Pengumuman & Edaran", "pengumuman"],
-    ["Agenda Kota", "agenda"],
-    ["Transparansi & Dokumen", "dokumen"],
-  ]) +
-  tautanMenu("Berita", halaman("berita"), "berita") +
-  "</div>" +
-  '<div class="nav-aksi">' +
-  '<button type="button" class="nav-cari" data-cari="semua" aria-label="Cari layanan dan informasi">' +
-  ikon("pencarian") +
-  '<span class="teks-cari">Cari layanan &amp; informasi</span>' +
-  '<kbd class="kbd-cari" aria-hidden="true">Ctrl K</kbd>' +
-  "</button>" +
-  '<button type="button" class="tombol-menu" aria-expanded="false" aria-controls="nav-panel" aria-label="Buka menu navigasi">' +
-  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
-  '<path class="garis-buka" d="M4 7h16M4 12h16M4 17h16" />' +
-  '<path class="garis-tutup" d="M6 6l12 12M18 6L6 18" />' +
-  "</svg></button>" +
-  "</div></div></nav>";
-
-// Pasang Footer seragam di seluruh halaman
-const footer = document.querySelector("#footer");
-footer.innerHTML =
-  '<div class="wadah"><div class="empat">' +
-  "<section>" +
-  merek +
-  "<p>Portal pelayanan dan informasi publik Pemerintah Kota Palu.</p>" +
-  "<p>Jl. Balai Kota Timur No. 1, Tanamodindi, Kec. Mantikulore, Kota Palu, Sulawesi Tengah</p>" +
-  '<a href="https://palukota.go.id/">Kanal resmi · palukota.go.id ↗</a>' +
-  "</section>" +
-  '<section><h2>Layanan digital</h2><nav aria-label="Layanan digital">' +
-  '<a href="' + halaman("kependudukan") + '">Dokumen kependudukan</a>' +
-  '<a href="' + halaman("layanan-perizinan") + '">Perizinan usaha</a>' +
-  '<a href="https://palukota.go.id/layanan-ppid/">Informasi publik / PPID ↗</a>' +
-  '<a href="https://jdih.palukota.go.id/">Produk hukum / JDIH ↗</a>' +
-  '<a href="' + halaman("pengaduan") + '">Lapor masalah di Palu</a>' +
-  "</nav></section>" +
-  '<section><h2>Portal terintegrasi</h2><nav aria-label="Portal terintegrasi">' +
-  '<a href="https://indonesia.go.id/">Pemerintah Indonesia ↗</a>' +
-  '<a href="https://sultengprov.go.id/">Provinsi Sulawesi Tengah ↗</a>' +
-  '<a href="https://www.lapor.go.id/">SP4N-LAPOR! ↗</a>' +
-  '<a href="https://palukota.bps.go.id/">BPS Kota Palu ↗</a>' +
-  "</nav></section>" +
-  `<section>
-    <h2>Terhubung dengan kami</h2>
-    <p>Ikuti informasi dan kegiatan Kota Palu melalui media sosial resmi.</p>
-    <div class="sosial">
-      <a href="https://www.instagram.com/palu.kota/" aria-label="Instagram">${ikon("instagram")}</a>
-      <a href="https://www.facebook.com/PaluMantap" aria-label="Facebook">${ikon("facebook")}</a>
-      <a href="https://www.youtube.com/@DISKOMINFOSANTIKKOTAPALU" aria-label="YouTube">${ikon("youtube")}</a>
-      <a href="https://twitter.com/pemkotpalu/" aria-label="X">${ikon("x")}</a>
-    </div>
-  </section></div>` +
-  '<div class="footer-akhir">' +
-  "<span>© Pemerintah Kota Palu. Dikelola oleh Diskominfo Kota Palu.</span>" +
-  '<button type="button" class="kredit-tombol" data-dialog="kredit">Kredit &amp; lisensi foto ↗</button>' +
-  "</div></div>";
+if (kepala && pitaDarurat) {
+  new ResizeObserver(sinkronTinggiPita).observe(pitaDarurat);
+  matchMedia("(max-width: 480px)").addEventListener(
+    "change",
+    sinkronTinggiPita,
+  );
+}
 
 // ==========================================================================
 // 2. EFEK STICKY NAVBAR, MENU MOBILE (HAMBURGER), & DROPDOWN
 // ==========================================================================
 function perbaruiStatusGulir() {
-  kepala.classList.toggle("tergulir", window.scrollY > 36);
+  if (kepala) kepala.classList.toggle("tergulir", window.scrollY > 36);
 }
 window.addEventListener("scroll", perbaruiStatusGulir, { passive: true });
 perbaruiStatusGulir();
 
-const navBar = kepala.querySelector(".nav-bar");
-const tombolMenu = kepala.querySelector(".tombol-menu");
+const navBar = kepala?.querySelector(".nav-bar") || null;
+const navMenu = kepala?.querySelector("#nav-panel") || null;
+const tombolMenu = kepala?.querySelector(".tombol-menu") || null;
 const layarDesktop = matchMedia("(min-width: 961px)");
-const hoverDesktop = matchMedia("(min-width: 961px) and (hover: hover) and (pointer: fine)");
+const hoverDesktop = matchMedia(
+  "(min-width: 961px) and (hover: hover) and (pointer: fine)",
+);
 const dropdowns = [...document.querySelectorAll("[data-dropdown]")];
 
 function aturMenu(item, terbuka) {
-  item.querySelector("button").setAttribute("aria-expanded", String(terbuka));
-  item.querySelector(".dropdown").inert = !terbuka;
+  item.querySelector("button")?.setAttribute("aria-expanded", String(terbuka));
+  const panel = item.querySelector(".dropdown");
+  if (panel) panel.inert = !terbuka;
 }
 
 function tutupMenuLain(kecuali) {
@@ -170,24 +73,48 @@ function tutupMenuLain(kecuali) {
   });
 }
 
-function aturDrawerMobile(terbuka) {
+function sinkronInertNavMenu() {
+  if (!navMenu || !navBar) return;
+  navMenu.inert =
+    !layarDesktop.matches && !navBar.classList.contains("menu-terbuka");
+}
+
+function aturDrawerMobile(terbuka, fokusKeMenu = false) {
+  if (!navBar || !tombolMenu) return;
   navBar.classList.toggle("menu-terbuka", terbuka);
   tombolMenu.setAttribute("aria-expanded", String(terbuka));
   tombolMenu.setAttribute(
     "aria-label",
     terbuka ? "Tutup menu navigasi" : "Buka menu navigasi",
   );
+  sinkronInertNavMenu();
+  if (terbuka && fokusKeMenu) {
+    navMenu?.querySelector("a, button")?.focus();
+  }
   if (!terbuka) tutupMenuLain(null);
 }
 
-tombolMenu.addEventListener("click", () => {
+tombolMenu?.addEventListener("click", (event) => {
   const sedangTerbuka = tombolMenu.getAttribute("aria-expanded") === "true";
-  aturDrawerMobile(!sedangTerbuka);
+  const dibukaViaKeyboard = event.detail === 0;
+  aturDrawerMobile(!sedangTerbuka, !sedangTerbuka && dibukaViaKeyboard);
+});
+
+navBar?.addEventListener("focusout", (event) => {
+  if (
+    !layarDesktop.matches &&
+    navBar.classList.contains("menu-terbuka") &&
+    !navBar.contains(event.relatedTarget)
+  ) {
+    aturDrawerMobile(false);
+  }
 });
 
 layarDesktop.addEventListener("change", (e) => {
   if (e.matches) aturDrawerMobile(false);
+  sinkronInertNavMenu();
 });
+sinkronInertNavMenu();
 
 dropdowns.forEach((item) => {
   const tombol = item.querySelector("button");
@@ -226,13 +153,14 @@ dropdowns.forEach((item) => {
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".nav-bar")) {
     tutupMenuLain(null);
-    if (navBar.classList.contains("menu-terbuka")) aturDrawerMobile(false);
+    if (navBar?.classList.contains("menu-terbuka")) aturDrawerMobile(false);
   }
 });
 
 // Sorotan pil geser pada menu desktop
 function pasangSorotanMenu() {
-  const menu = kepala.querySelector(".nav-menu");
+  const menu = kepala?.querySelector(".nav-menu");
+  if (!menu) return;
   const terpilih = menu.querySelector(".nav-link.aktif");
 
   function sorot(item) {
@@ -279,14 +207,14 @@ lapisanDialog.innerHTML = `
         ${ikon("pencarian-panel")}
         <input aria-label="Kata kunci pencarian" placeholder="Cari layanan, pengumuman, berita, atau dokumen…" type="search" autocomplete="off">
       </form>
-      <button class="tombol" type="button" data-tutup aria-label="Tutup pencarian">ESC</button>
+      <button class="tombol" type="button" data-tutup aria-label="Tutup pencarian">Tutup</button>
     </div>
     <p class="status" id="status-cari" role="status" aria-live="polite"></p>
     <div class="hasil-pencarian"></div>
     <div class="panel-bawah">
       <div class="panel-catatan">
         <span data-panduan-cari>Contoh kata kunci populer</span>
-        <span>↑↓ pilih · Enter buka · ESC tutup</span>
+        <span class="catatan-keyboard">↑↓ pilih · Enter buka · ESC tutup</span>
       </div>
       <div class="daftar-pil">
         <button type="button" class="pil" data-contoh="KTP">KTP</button>
@@ -302,7 +230,7 @@ lapisanDialog.innerHTML = `
   <div class="panel">
     <div class="panel-judul">
       <h2 id="judul-darurat">Informasi bantuan darurat</h2>
-      <button class="tombol" type="button" data-tutup aria-label="Tutup bantuan darurat">ESC</button>
+      <button class="tombol" type="button" data-tutup aria-label="Tutup bantuan darurat">Tutup</button>
     </div>
     <p class="status">Status kanal Kota Palu • periksa rujukan resmi</p>
     <div class="hasil-pencarian">
@@ -313,7 +241,7 @@ lapisanDialog.innerHTML = `
           <small>Pastikan informasi nomor darurat daerah melalui kanal resmi Pemerintah Kota Palu.</small>
         </div>
       </article>
-      <a href="https://palukota.go.id/rumah-sakit/">
+      <a href="https://palukota.go.id/rumah-sakit/" target="_blank" rel="noopener noreferrer">
         <span class="tanggal">KESEHATAN</span>
         <div>
           <strong>Daftar rumah sakit Kota Palu</strong>
@@ -321,7 +249,7 @@ lapisanDialog.innerHTML = `
         </div>
         ${ikon("panah-panel")}
       </a>
-      <a href="https://laporwalikota.palukota.go.id/pengaduan/form">
+      <a href="https://laporwalikota.palukota.go.id/pengaduan/form" target="_blank" rel="noopener noreferrer">
         <span class="tanggal">ADUAN</span>
         <div>
           <strong>Lapor masalah layanan publik</strong>
@@ -330,17 +258,17 @@ lapisanDialog.innerHTML = `
         ${ikon("panah-panel")}
       </a>
     </div>
-    <div class="simulasi-siaran">
+    <div class="simulasi-siaran"${modeDemoSiaran ? "" : " hidden"}>
       <span>Simulasi Papan Siaran Bencana (Demo Presentasi):</span>
-      <div class="daftar-pil" aria-label="Pilih mode simulasi siaran darurat">
+      <div class="daftar-pil" role="group" aria-label="Pilih mode simulasi siaran darurat">
         <button type="button" class="pil aktif" data-mode-siaran="normal" aria-pressed="true">Status Normal</button>
         <button type="button" class="pil" data-mode-siaran="gempa" aria-pressed="false">Simulasi Gempa</button>
         <button type="button" class="pil" data-mode-siaran="cuaca" aria-pressed="false">Simulasi Cuaca</button>
       </div>
     </div>
     <div class="panel-bawah panel-catatan">
-      <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/539/t/peraturan+menteri+komunikasi+dan+informatika+nomor+10+tahun+2016+tanggal+15+juli+2016">Lihat regulasi layanan 112 ↗</a>
-      <span>ESC untuk menutup</span>
+      <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/539/t/peraturan+menteri+komunikasi+dan+informatika+nomor+10+tahun+2016+tanggal+15+juli+2016" target="_blank" rel="noopener noreferrer">Lihat regulasi layanan 112 <span aria-hidden="true">↗</span></a>
+      <span class="catatan-keyboard">ESC untuk menutup</span>
     </div>
   </div>
 </dialog>
@@ -351,35 +279,40 @@ lapisanDialog.innerHTML = `
       <h2 id="judul-kredit">Kredit &amp; lisensi foto</h2>
       <button class="tombol" type="button" data-tutup>Tutup</button>
     </div>
-    <p><a href="https://commons.wikimedia.org/wiki/File:Teluk_Palu,_Sulawesi_Tengah.jpg">Teluk Palu · a_rabin</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
-    <p><a href="https://commons.wikimedia.org/wiki/File:Kota_Palu.jpg">Panorama Kota Palu · Fitrianiidris1981</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-    <p><a href="https://commons.wikimedia.org/wiki/File:Sou_Raja_or_Banua_Oge,_Palu,_Central_Sulawesi_2018-09-17_01.jpg">Sou Raja · Crisco 1492</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Teluk_Palu,_Sulawesi_Tengah.jpg" target="_blank" rel="noopener noreferrer">Teluk Palu · a_rabin</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Kota_Palu.jpg" target="_blank" rel="noopener noreferrer">Panorama Kota Palu · Fitrianiidris1981</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Sou_Raja_or_Banua_Oge,_Palu,_Central_Sulawesi_2018-09-17_01.jpg" target="_blank" rel="noopener noreferrer">Sou Raja · Crisco 1492</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     <p>Foto disesuaikan ukurannya untuk tata letak halaman.</p>
+    <p>Situs ini merupakan prototipe akademik perancangan ulang antarmuka web Pemerintah Kota Palu (bukan portal resmi).</p>
   </div>
 </dialog>`;
 document.body.append(lapisanDialog);
 
-// Buka tautan eksternal secara aman di tab baru
-document.querySelectorAll('a[href^="https://"]').forEach((tautan) => {
-  tautan.target = "_blank";
-  tautan.rel = "noopener noreferrer";
-});
+// Buka tautan eksternal secara aman di tab baru (defense-in-depth melengkapi HTML statis)
+document
+  .querySelectorAll('a[href^="https://"], a[href^="http://"]')
+  .forEach((tautan) => {
+    tautan.target = "_blank";
+    tautan.rel = "noopener noreferrer";
+  });
 
 let pemicuDialog = null;
 function bukaDialog(id, pemicu) {
+  const target = document.getElementById(id);
+  if (!target) return;
   pemicuDialog = pemicu;
-  if (navBar.classList.contains("menu-terbuka")) aturDrawerMobile(false);
-  document.getElementById(id).showModal();
+  if (navBar?.classList.contains("menu-terbuka")) aturDrawerMobile(false);
+  target.showModal();
 }
 
 function tutupDialog(dialog) {
-  if (dialog.open) dialog.close();
+  if (dialog?.open) dialog.close();
 }
 
 document.querySelectorAll("dialog").forEach((dialog) => {
   dialog
     .querySelector("[data-tutup]")
-    .addEventListener("click", () => tutupDialog(dialog));
+    ?.addEventListener("click", () => tutupDialog(dialog));
 
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) tutupDialog(dialog);
@@ -414,6 +347,7 @@ const daftarModeSiaran = {
 };
 
 function terapkanModeSiaran(namaMode) {
+  if (!pitaDarurat) return;
   const mode = daftarModeSiaran[namaMode] ? namaMode : "normal";
   const info = daftarModeSiaran[mode];
   pitaDarurat.className = "pita-darurat" + (info.kelas ? " " + info.kelas : "");
@@ -427,7 +361,7 @@ function terapkanModeSiaran(namaMode) {
   });
 }
 
-pitaDarurat.querySelector(".pita-tutup").addEventListener("click", () => {
+pitaDarurat?.querySelector(".pita-tutup")?.addEventListener("click", () => {
   pitaDarurat.hidden = true;
   sinkronTinggiPita();
   try {
@@ -437,6 +371,7 @@ pitaDarurat.querySelector(".pita-tutup").addEventListener("click", () => {
 
 document.querySelectorAll("[data-mode-siaran]").forEach((tombol) => {
   tombol.addEventListener("click", () => {
+    if (!pitaDarurat) return;
     const mode = tombol.dataset.modeSiaran;
     pitaDarurat.hidden = false;
     terapkanModeSiaran(mode);
@@ -449,22 +384,26 @@ document.querySelectorAll("[data-mode-siaran]").forEach((tombol) => {
 });
 
 try {
-  terapkanModeSiaran(sessionStorage.getItem("palu-mode-siaran") || "normal");
-  if (sessionStorage.getItem("palu-pita-ditutup") === "1") {
+  const modeTersimpan = modeDemoSiaran
+    ? sessionStorage.getItem("palu-mode-siaran") || "normal"
+    : "normal";
+  terapkanModeSiaran(modeTersimpan);
+  if (pitaDarurat && sessionStorage.getItem("palu-pita-ditutup") === "1") {
     pitaDarurat.hidden = true;
   }
 } catch {}
 sinkronTinggiPita();
+requestAnimationFrame(() => kepala?.classList.add("siap-transisi"));
 
 // Pintasan Keyboard Global (Escape untuk menu, Ctrl+K untuk pencarian)
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
-    const tombolCari = kepala.querySelector("[data-cari]");
-    if (panelCari.open) {
+    const tombolCari = kepala?.querySelector("[data-cari]") || null;
+    if (panelCari?.open) {
       inputCari.focus();
       inputCari.select();
-    } else {
+    } else if (panelCari) {
       bukaPencarian("semua", tombolCari);
     }
     return;
@@ -473,14 +412,14 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     const dropdownTerbuka = dropdowns.find(
       (item) =>
-        item.querySelector("button").getAttribute("aria-expanded") === "true",
+        item.querySelector("button")?.getAttribute("aria-expanded") === "true",
     );
     if (dropdownTerbuka) {
       aturMenu(dropdownTerbuka, false);
-      dropdownTerbuka.querySelector("button").focus();
-    } else if (navBar.classList.contains("menu-terbuka")) {
+      dropdownTerbuka.querySelector("button")?.focus();
+    } else if (navBar?.classList.contains("menu-terbuka")) {
       aturDrawerMobile(false);
-      tombolMenu.focus();
+      tombolMenu?.focus();
     }
   }
 });
@@ -511,7 +450,9 @@ function cariKonten() {
     .split(/\s+/)
     .filter(Boolean);
 
-  const hasil = indeksPencarian.filter((item) => {
+  const sumberPencarian =
+    typeof indeksPencarian !== "undefined" ? indeksPencarian : [];
+  const hasil = sumberPencarian.filter((item) => {
     const isi = (
       item.judul +
       " " +
@@ -558,6 +499,8 @@ function cariKonten() {
     const panah = document.createElement("img");
     panah.src = aset("panah-panel.svg");
     panah.alt = "";
+    panah.width = 16;
+    panah.height = 16;
 
     tautan.append(kategori, deskripsi, panah);
     tautan.addEventListener("pointerenter", () => {
@@ -596,6 +539,12 @@ panelCari.querySelector("form").addEventListener("submit", (event) => {
 
 inputCari.addEventListener("input", cariKonten);
 inputCari.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    tutupDialog(panelCari);
+    return;
+  }
+
   const daftarTautan = daftarHasil.querySelectorAll("a");
   if (!daftarTautan.length) return;
 
@@ -618,11 +567,13 @@ panelCari.querySelectorAll("[data-contoh]").forEach((tombol) =>
   }),
 );
 
-document.querySelectorAll("[data-cari]").forEach((tombol) =>
-  tombol.addEventListener("click", () =>
-    bukaPencarian(tombol.dataset.cari, tombol),
-  ),
-);
+document
+  .querySelectorAll("[data-cari]")
+  .forEach((tombol) =>
+    tombol.addEventListener("click", () =>
+      bukaPencarian(tombol.dataset.cari, tombol),
+    ),
+  );
 
 const cariBerita = document.querySelector("#form-berita");
 if (cariBerita) {
@@ -644,35 +595,72 @@ const slider = document.querySelector(".slider");
 if (slider) {
   const foto = [...document.querySelectorAll(".hero-foto img")];
   const indikator = [...slider.querySelectorAll("[data-foto]")];
+  const tombolJeda = slider.querySelector("[data-jeda-slider]");
   let indeks = 0;
   let timer;
   let disentuhMouse = false;
   let fokusKeyboard = false;
+  let dijedaManual = false;
+
+  function muatFotoHero(nomor) {
+    const gambar = foto[nomor];
+    if (!gambar || !gambar.dataset.src) return;
+    if (gambar.dataset.srcset) {
+      gambar.srcset = gambar.dataset.srcset;
+      delete gambar.dataset.srcset;
+    }
+    gambar.src = gambar.dataset.src;
+    delete gambar.dataset.src;
+  }
 
   function tampilkanFoto(nomor) {
     const nama = slider.querySelector("[data-nama-foto]");
     indeks = nomor;
+    muatFotoHero(nomor);
     foto.forEach((gambar, i) => gambar.classList.toggle("aktif", i === nomor));
     indikator.forEach((butir, i) =>
       butir.setAttribute("aria-current", i === nomor ? "true" : "false"),
     );
-    nama.textContent = fotoHero[nomor];
+    if (nama) nama.textContent = fotoHero[nomor];
   }
 
+  let timerPraMuat;
   function aturTimer() {
     clearTimeout(timer);
+    clearTimeout(timerPraMuat);
     if (
       !kurangiGerakan.matches &&
       !disentuhMouse &&
       !fokusKeyboard &&
+      !dijedaManual &&
       !document.hidden
     ) {
+      const berikut = (indeks + 1) % foto.length;
+      timerPraMuat = setTimeout(
+        () => {
+          muatFotoHero(berikut);
+        },
+        Math.max(1000, durasiSlider - 1500),
+      );
       timer = setTimeout(() => {
-        tampilkanFoto((indeks + 1) % foto.length);
+        tampilkanFoto(berikut);
         aturTimer();
       }, durasiSlider);
     }
   }
+
+  tombolJeda?.addEventListener("click", () => {
+    dijedaManual = !dijedaManual;
+    tombolJeda.setAttribute("aria-pressed", String(dijedaManual));
+    const label = dijedaManual
+      ? "Lanjutkan pergantian foto"
+      : "Jeda pergantian foto";
+    tombolJeda.setAttribute("aria-label", label);
+    tombolJeda.title = label;
+    const ikonJeda = tombolJeda.querySelector("span");
+    if (ikonJeda) ikonJeda.textContent = dijedaManual ? "▶" : "❚❚";
+    aturTimer();
+  });
 
   indikator.forEach((butir, i) =>
     butir.addEventListener("click", () => {
@@ -682,16 +670,18 @@ if (slider) {
   );
 
   const areaHero = document.querySelector(".hero");
-  areaHero.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") {
-      disentuhMouse = true;
+  if (areaHero) {
+    areaHero.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") {
+        disentuhMouse = true;
+        aturTimer();
+      }
+    });
+    areaHero.addEventListener("pointerleave", () => {
+      disentuhMouse = false;
       aturTimer();
-    }
-  });
-  areaHero.addEventListener("pointerleave", () => {
-    disentuhMouse = false;
-    aturTimer();
-  });
+    });
+  }
 
   slider.addEventListener("focusin", (event) => {
     fokusKeyboard = event.target.matches(":focus-visible");
@@ -726,8 +716,12 @@ function pasangSorotanPil(daftarTombol, ubahIsi) {
   let pilihan = grup.querySelector('[aria-pressed="true"]') || tombol[0];
 
   function posisikanSorotan() {
-    sorotan.style.left = pilihan.offsetLeft + "px";
-    sorotan.style.top = pilihan.offsetTop + "px";
+    sorotan.style.transform =
+      "translate3d(" +
+      pilihan.offsetLeft +
+      "px, " +
+      pilihan.offsetTop +
+      "px, 0)";
     sorotan.style.width = pilihan.offsetWidth + "px";
     sorotan.style.height = pilihan.offsetHeight + "px";
   }
@@ -741,7 +735,9 @@ function pasangSorotanPil(daftarTombol, ubahIsi) {
     button.addEventListener("click", () => {
       if (button === pilihan) return;
       pilihan = button;
-      tombol.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      tombol.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === button)),
+      );
       posisikanSorotan();
       ubahIsi(button);
     }),
@@ -749,19 +745,22 @@ function pasangSorotanPil(daftarTombol, ubahIsi) {
 }
 
 document.querySelectorAll("[data-bagian-berita]").forEach((bagian) => {
-  pasangSorotanPil(bagian.querySelectorAll("[data-filter-berita]"), (button) => {
-    const kategori = button.dataset.filterBerita;
-    bagian.querySelectorAll("[data-kategori-berita]").forEach((kartu) => {
-      kartu.hidden =
-        kategori !== "Semua" && kartu.dataset.kategoriBerita !== kategori;
-    });
-    const jumlah = bagian.querySelector("[data-jumlah-artikel]");
-    if (jumlah) {
-      jumlah.textContent =
-        bagian.querySelectorAll("[data-kategori-berita]:not([hidden])").length +
-        " artikel";
-    }
-  });
+  pasangSorotanPil(
+    bagian.querySelectorAll("[data-filter-berita]"),
+    (button) => {
+      const kategori = button.dataset.filterBerita;
+      bagian.querySelectorAll("[data-kategori-berita]").forEach((kartu) => {
+        kartu.hidden =
+          kategori !== "Semua" && kartu.dataset.kategoriBerita !== kategori;
+      });
+      const jumlah = bagian.querySelector("[data-jumlah-artikel]");
+      if (jumlah) {
+        jumlah.textContent =
+          bagian.querySelectorAll("[data-kategori-berita]:not([hidden])")
+            .length + " artikel";
+      }
+    },
+  );
 });
 
 const tombolWilayah = document.querySelectorAll("[data-pilih-wilayah]");
@@ -809,7 +808,7 @@ if (survei) {
 
   function tandaiSelesai() {
     pesanStatus.textContent =
-      "Terima kasih atas masukan Anda. Penilaian tersimpan di browser ini.";
+      "Terima kasih atas masukan Anda. Simulasi penilaian tersimpan lokal di browser ini (tidak dikirim ke instansi).";
     tombolUlangi.hidden = false;
     form.hidden = true;
     daftarBintang.forEach((s) => {
@@ -889,15 +888,9 @@ if (tautanProfil.length) {
     .map((tautan) => document.querySelector(tautan.hash))
     .filter(Boolean);
 
-  function tandaiBagianProfil() {
-    let indeksAktifProfil = 0;
-    bagian.forEach((elemen, indeks) => {
-      if (elemen.getBoundingClientRect().top <= window.innerHeight * 0.28) {
-        indeksAktifProfil = indeks;
-      }
-    });
-    tautanProfil.forEach((tautan, indeks) => {
-      if (indeks === indeksAktifProfil) {
+  function setTautanProfilAktif(hashTarget) {
+    tautanProfil.forEach((tautan) => {
+      if (tautan.hash === hashTarget) {
         tautan.setAttribute("aria-current", "location");
       } else {
         tautan.removeAttribute("aria-current");
@@ -905,8 +898,19 @@ if (tautanProfil.length) {
     });
   }
 
-  window.addEventListener("scroll", tandaiBagianProfil, { passive: true });
-  tandaiBagianProfil();
+  if (bagian.length) {
+    setTautanProfilAktif("#" + bagian[0].id);
+    const pengamatProfil = new IntersectionObserver(
+      (entries) => {
+        const terlihat = entries.find((e) => e.isIntersecting);
+        if (terlihat) {
+          setTautanProfilAktif("#" + terlihat.target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+    );
+    bagian.forEach((elemen) => pengamatProfil.observe(elemen));
+  }
 }
 
 const kontrolPeta = document.querySelectorAll("[data-kecamatan]");
@@ -925,7 +929,8 @@ function tandaiPeta(nomor) {
 kontrolPeta.forEach((kontrol) => {
   const nomor = kontrol.dataset.kecamatan;
   kontrol.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && hoverDesktop.matches) tandaiPeta(nomor);
+    if (event.pointerType === "mouse" && hoverDesktop.matches)
+      tandaiPeta(nomor);
   });
   kontrol.addEventListener("pointerleave", () => tandaiPeta(wilayahDipilih));
   kontrol.addEventListener("focus", () => tandaiPeta(nomor));
